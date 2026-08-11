@@ -115,5 +115,32 @@
     "name": "master-1786423468175",
     "email": "master-1786423468175@test.com",
     "passwordHash": "pass"
+  },
+  {
+    "id": "usr-1786427653222",
+    "role": "user",
+    "createdAt": "2026-08-11T05:54:13.222Z",
+    "name": "Daywise Test User",
+    "email": "daywise-1786427653219@test.com",
+    "phone": "+91 63009933175",
+    "passwordHash": "password123"
+  },
+  {
+    "id": "usr-1786427687848",
+    "role": "user",
+    "createdAt": "2026-08-11T05:54:47.848Z",
+    "name": "Daywise Test User",
+    "email": "daywise-1786427687847@test.com",
+    "phone": "+91 63009933175",
+    "passwordHash": "password123"
+  },
+  {
+    "id": "usr-1786427823133",
+    "role": "user",
+    "createdAt": "2026-08-11T05:57:03.133Z",
+    "name": "Daywise Test User",
+    "email": "daywise-1786427823131@test.com",
+    "phone": "+91 63009933175",
+    "passwordHash": "password123"
   }
 ]

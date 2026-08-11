@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { databaseService } from '../services/databaseService'
 import { realtimeService } from '../services/realtimeService'
@@ -9,31 +9,31 @@ export default function AdminDatabase() {
   const navigate = useNavigate()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [meta, setMeta] = useState(null)
+  const [days, setDays] = useState([])
   const [isLive, setIsLive] = useState(false)
-  const [data, setData] = useState({
-    users: [],
-    products: [],
-    carts: [],
-    wishlists: [],
-    orders: [],
-    payments: [],
-    interactions: []
-  })
-
-  const [activeTab, setActiveTab] = useState('all') // 'all' | 'users' | 'products' | 'carts' | 'wishlists' | 'orders' | 'payments' | 'interactions'
+  const [filterMode, setFilterMode] = useState('ALL') // 'TODAY' | 'YESTERDAY' | '7DAYS' | '30DAYS' | 'THIS_MONTH' | 'ALL'
   const [searchTerm, setSearchTerm] = useState('')
+  const [expandedDays, setExpandedDays] = useState({}) // { '2026-08-11': true }
+  const [activeTablePerDay, setActiveTablePerDay] = useState({}) // { '2026-08-11': 'orders' }
 
-  const fetchDatabaseData = useCallback(async (isSilent = false) => {
+  const fetchDailyData = useCallback(async (isSilent = false) => {
     if (!isSilent) setLoading(true)
     setError(null)
     try {
-      const res = await databaseService.getAll()
+      const res = await databaseService.getDaily()
       if (res?.success) {
-        setMeta(res.meta || null)
-        setData(res.data || {})
+        const fetchedDays = res.days || []
+        setDays(fetchedDays)
+        
+        // Auto-expand the most recent day if no days expanded yet
+        setExpandedDays(prev => {
+          if (Object.keys(prev).length === 0 && fetchedDays.length > 0) {
+            return { [fetchedDays[0].date]: true }
+          }
+          return prev
+        })
       } else {
-        setError(res?.message || 'Failed to load database records.')
+        setError(res?.message || 'Failed to load day-wise database metrics.')
       }
     } catch (err) {
       if (err.response?.status === 403) {
@@ -49,14 +49,12 @@ export default function AdminDatabase() {
   }, [])
 
   useEffect(() => {
-    fetchDatabaseData()
+    fetchDailyData()
 
-    // 1. Subscribe to SSE connection status
     const unsubStatus = realtimeService.subscribeStatus((connected) => {
       setIsLive(connected)
     })
 
-    // 2. Subscribe to database mutation events
     const refreshEvents = [
       'PRODUCT_CREATED', 'PRODUCT_UPDATED', 'PRODUCT_DELETED',
       'ORDER_CREATED', 'ORDER_UPDATED',
@@ -66,14 +64,13 @@ export default function AdminDatabase() {
 
     const unsubs = refreshEvents.map(evt =>
       realtimeService.subscribe(evt, () => {
-        fetchDatabaseData(true)
+        fetchDailyData(true)
       })
     )
 
-    // 3. Fallback polling every 5s if SSE is disconnected
     const pollingInterval = setInterval(() => {
       if (!realtimeService.isConnected) {
-        fetchDatabaseData(true)
+        fetchDailyData(true)
       }
     }, 5000)
 
@@ -82,28 +79,96 @@ export default function AdminDatabase() {
       unsubs.forEach(unsub => unsub())
       clearInterval(pollingInterval)
     }
-  }, [fetchDatabaseData])
+  }, [fetchDailyData])
 
-  // Search filtering logic
-  const filterList = (list = [], fields = []) => {
-    if (!searchTerm.trim()) return list
-    const q = searchTerm.toLowerCase()
-    return list.filter(item => {
-      return fields.some(f => {
-        const val = item[f]
-        if (val === undefined || val === null) return false
-        return String(val).toLowerCase().includes(q)
-      })
-    })
+  const toggleDayExpanded = (dateKey) => {
+    setExpandedDays(prev => ({
+      ...prev,
+      [dateKey]: !prev[dateKey]
+    }))
   }
 
-  const filteredUsers = filterList(data.users, ['userId', 'name', 'email', 'phone', 'role', 'address'])
-  const filteredProducts = filterList(data.products, ['productId', 'productName', 'category', 'price'])
-  const filteredCarts = filterList(data.carts, ['userId', 'productId', 'productName', 'size'])
-  const filteredWishlists = filterList(data.wishlists, ['userId', 'productId'])
-  const filteredOrders = filterList(data.orders, ['orderId', 'userId', 'items', 'paymentStatus', 'orderStatus'])
-  const filteredPayments = filterList(data.payments, ['transactionId', 'orderId', 'userId', 'paymentMethod', 'status'])
-  const filteredInteractions = filterList(data.interactions, ['interactionId', 'userId', 'productId', 'interactionType'])
+  const setDayActiveTable = (dateKey, tableName) => {
+    setActiveTablePerDay(prev => ({
+      ...prev,
+      [dateKey]: tableName
+    }))
+  }
+
+  // Filter Days by Selected Time Range
+  const filteredDays = useMemo(() => {
+    if (!days || days.length === 0) return []
+
+    const todayStr = new Date().toISOString().split('T')[0]
+    const today = new Date(todayStr)
+
+    const yesterday = new Date(today)
+    yesterday.setDate(yesterday.getDate() - 1)
+    const yesterdayStr = yesterday.toISOString().split('T')[0]
+
+    const sevenDaysAgo = new Date(today)
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
+
+    const thirtyDaysAgo = new Date(today)
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+
+    const oneYearAgo = new Date(today)
+    oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1)
+
+    const currentYear = today.getFullYear()
+    const currentMonth = today.getMonth()
+
+    return days.filter(d => {
+      const dayDate = new Date(d.date)
+
+      if (filterMode === 'TODAY') {
+        return d.date === todayStr
+      }
+      if (filterMode === 'YESTERDAY') {
+        return d.date === yesterdayStr
+      }
+      if (filterMode === '7DAYS') {
+        return dayDate >= sevenDaysAgo && dayDate <= today
+      }
+      if (filterMode === '30DAYS') {
+        return dayDate >= thirtyDaysAgo && dayDate <= today
+      }
+      if (filterMode === 'THIS_MONTH') {
+        return dayDate.getFullYear() === currentYear && dayDate.getMonth() === currentMonth
+      }
+      if (filterMode === '1YEAR') {
+        return dayDate >= oneYearAgo && dayDate <= today
+      }
+      return true // 'ALL'
+    })
+  }, [days, filterMode])
+
+  // Search filtering within day records
+  const searchMatch = (str) => {
+    if (!searchTerm.trim()) return true
+    if (!str) return false
+    return String(str).toLowerCase().includes(searchTerm.toLowerCase().trim())
+  }
+
+  const filterRecords = (records = [], fields = []) => {
+    if (!searchTerm.trim()) return records
+    return records.filter(item => fields.some(f => searchMatch(item[f])))
+  }
+
+  // Overall database totals across all days
+  const grandTotals = useMemo(() => {
+    return days.reduce((acc, d) => {
+      acc.users += d.users || 0
+      acc.orders += d.orders || 0
+      acc.payments += d.payments || 0
+      acc.revenue += d.revenue || 0
+      acc.products += d.productsUpdated || 0
+      acc.carts += d.cartActivity || 0
+      acc.wishlists += d.wishlistActivity || 0
+      acc.interactions += d.interactions || 0
+      return acc
+    }, { users: 0, orders: 0, payments: 0, revenue: 0, products: 0, carts: 0, wishlists: 0, interactions: 0 })
+  }, [days])
 
   return (
     <div className="db-page-container">
@@ -112,18 +177,18 @@ export default function AdminDatabase() {
         <div className="db-header-top">
           <div className="db-title-wrap">
             <h1>
-              🗄️ Backend Database Inspection
+              📅 Day-Wise Database Inspection
               <span className={`db-live-indicator ${isLive ? 'live' : 'disconnected'}`}>
                 {isLive ? '🟢 LIVE' : '🔴 DISCONNECTED'}
               </span>
             </h1>
-            <p>Live, real-time inspection of active database tables served via backend Express APIs.</p>
+            <p>Real-time calendar breakdown of all database records, activity counters, and order revenue grouped by date.</p>
           </div>
           <div className="db-header-actions">
             <button
               type="button"
               className="db-btn db-btn-refresh"
-              onClick={() => fetchDatabaseData(false)}
+              onClick={() => fetchDailyData(false)}
               disabled={loading}
             >
               🔄 Refresh Data
@@ -138,450 +203,496 @@ export default function AdminDatabase() {
           </div>
         </div>
 
+        {/* Global Lifetime Metrics Grid */}
         <div className="db-meta-grid">
           <div className="db-meta-item">
-            <span className="db-meta-label">Active Database Engine</span>
-            <span className="db-meta-value">{meta?.databaseType || 'Local Persistent JSON Storage'}</span>
+            <span className="db-meta-label">Total Days Tracked</span>
+            <span className="db-meta-value">{days.length} Days</span>
           </div>
           <div className="db-meta-item">
-            <span className="db-meta-label">Storage Location</span>
-            <span className="db-meta-value">{meta?.databaseLocation || 'backend/data/'}</span>
-          </div>
-          <div className="db-meta-item">
-            <span className="db-meta-label">Live Database Sync</span>
-            <span className="db-meta-value">
-              <span className={`db-badge-success ${isLive ? '' : 'disconnected'}`}>
-                {isLive ? 'Live Database Sync: Connected' : 'Disconnected (5s Fallback Polling)'}
-              </span>
+            <span className="db-meta-label">Total Lifetime Revenue</span>
+            <span className="db-meta-value" style={{ color: '#10b981', fontWeight: 800 }}>
+              {formatINR(grandTotals.revenue)}
             </span>
           </div>
           <div className="db-meta-item">
-            <span className="db-meta-label">Total Tables Active</span>
-            <span className="db-meta-value">7 Core Tables</span>
+            <span className="db-meta-label">Total Orders</span>
+            <span className="db-meta-value">{grandTotals.orders}</span>
+          </div>
+          <div className="db-meta-item">
+            <span className="db-meta-label">Total Users</span>
+            <span className="db-meta-value">{grandTotals.users}</span>
           </div>
         </div>
       </section>
 
-      {/* Error Alert */}
-      {error && (
-        <div className="db-error-banner">
-          ⚠️ <strong>Access Warning:</strong> {error}
+      {/* Date Filter & Search Controls */}
+      <div className="db-controls-bar">
+        <div className="db-filter-tabs">
+          <button
+            type="button"
+            className={`db-filter-btn ${filterMode === 'ALL' ? 'active' : ''}`}
+            onClick={() => setFilterMode('ALL')}
+          >
+            ALL DAYS ({days.length})
+          </button>
+          <button
+            type="button"
+            className={`db-filter-btn ${filterMode === 'TODAY' ? 'active' : ''}`}
+            onClick={() => setFilterMode('TODAY')}
+          >
+            TODAY
+          </button>
+          <button
+            type="button"
+            className={`db-filter-btn ${filterMode === 'YESTERDAY' ? 'active' : ''}`}
+            onClick={() => setFilterMode('YESTERDAY')}
+          >
+            YESTERDAY
+          </button>
+          <button
+            type="button"
+            className={`db-filter-btn ${filterMode === '7DAYS' ? 'active' : ''}`}
+            onClick={() => setFilterMode('7DAYS')}
+          >
+            LAST 7 DAYS
+          </button>
+          <button
+            type="button"
+            className={`db-filter-btn ${filterMode === '30DAYS' ? 'active' : ''}`}
+            onClick={() => setFilterMode('30DAYS')}
+          >
+            LAST 30 DAYS
+          </button>
+          <button
+            type="button"
+            className={`db-filter-btn ${filterMode === 'THIS_MONTH' ? 'active' : ''}`}
+            onClick={() => setFilterMode('THIS_MONTH')}
+          >
+            THIS MONTH
+          </button>
+          <button
+            type="button"
+            className={`db-filter-btn ${filterMode === '1YEAR' ? 'active' : ''}`}
+            onClick={() => setFilterMode('1YEAR')}
+          >
+            LAST 1 YEAR
+          </button>
         </div>
-      )}
 
-      {/* Toolbar & Filter */}
-      <div className="db-toolbar">
         <div className="db-search-box">
-          <span className="db-search-icon">🔍</span>
+          <span className="search-icon">🔍</span>
           <input
             type="text"
-            className="db-search-input"
-            placeholder="Search records by ID, name, status..."
+            placeholder="Search records by ID, name, email, order, or status..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
-        </div>
-        <div style={{ color: '#475569', fontSize: '0.875rem', fontWeight: 600 }}>
-          Connected to API: http://localhost:5000/api
+          {searchTerm && (
+            <button type="button" className="clear-search" onClick={() => setSearchTerm('')}>✕</button>
+          )}
         </div>
       </div>
 
-      {/* Tab Navigation */}
-      <nav className="db-tab-bar">
-        <button
-          type="button"
-          className={`db-tab-btn ${activeTab === 'all' ? 'active' : ''}`}
-          onClick={() => setActiveTab('all')}
-        >
-          🌐 View All Tables
-        </button>
-        <button
-          type="button"
-          className={`db-tab-btn ${activeTab === 'users' ? 'active' : ''}`}
-          onClick={() => setActiveTab('users')}
-        >
-          👤 USERS <span className="db-count-tag">{filteredUsers.length}</span>
-        </button>
-        <button
-          type="button"
-          className={`db-tab-btn ${activeTab === 'products' ? 'active' : ''}`}
-          onClick={() => setActiveTab('products')}
-        >
-          📦 PRODUCTS <span className="db-count-tag">{filteredProducts.length}</span>
-        </button>
-        <button
-          type="button"
-          className={`db-tab-btn ${activeTab === 'carts' ? 'active' : ''}`}
-          onClick={() => setActiveTab('carts')}
-        >
-          🛒 CARTS <span className="db-count-tag">{filteredCarts.length}</span>
-        </button>
-        <button
-          type="button"
-          className={`db-tab-btn ${activeTab === 'wishlists' ? 'active' : ''}`}
-          onClick={() => setActiveTab('wishlists')}
-        >
-          ❤️ WISHLISTS <span className="db-count-tag">{filteredWishlists.length}</span>
-        </button>
-        <button
-          type="button"
-          className={`db-tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
-          onClick={() => setActiveTab('orders')}
-        >
-          📜 ORDERS <span className="db-count-tag">{filteredOrders.length}</span>
-        </button>
-        <button
-          type="button"
-          className={`db-tab-btn ${activeTab === 'payments' ? 'active' : ''}`}
-          onClick={() => setActiveTab('payments')}
-        >
-          💳 PAYMENT TRANSACTIONS <span className="db-count-tag">{filteredPayments.length}</span>
-        </button>
-        <button
-          type="button"
-          className={`db-tab-btn ${activeTab === 'interactions' ? 'active' : ''}`}
-          onClick={() => setActiveTab('interactions')}
-        >
-          ⚡ PRODUCT INTERACTIONS <span className="db-count-tag">{filteredInteractions.length}</span>
-        </button>
-      </nav>
+      {/* Error Alert */}
+      {error && (
+        <div className="db-error-banner">
+          ⚠️ {error}
+        </div>
+      )}
 
-      {/* Loading Skeleton */}
+      {/* Main Day-Wise Content */}
       {loading ? (
-        <div className="db-state-container">
-          <div className="db-loading-spinner"></div>
-          <p>Retrieving database records directly from backend API endpoints...</p>
+        <div className="db-loading-state">
+          <div className="spinner"></div>
+          <p>Loading real-time day-wise database records...</p>
+        </div>
+      ) : filteredDays.length === 0 ? (
+        <div className="db-empty-state">
+          <h3>No records found for the selected filter option.</h3>
+          <p>Try switching to "ALL DAYS" or clearing search filters.</p>
         </div>
       ) : (
-        <>
-          {/* TABLE 1: USERS */}
-          {(activeTab === 'all' || activeTab === 'users') && (
-            <section className="db-table-section">
-              <div className="db-section-header">
-                <h2 className="db-section-title">
-                  👤 1. USERS TABLE
-                </h2>
-                <span className="db-count-tag">{filteredUsers.length} Records</span>
-              </div>
-              <div className="db-table-responsive">
-                <table className="db-data-table">
-                  <thead>
-                    <tr>
-                      <th>User ID</th>
-                      <th>Name</th>
-                      <th>Email</th>
-                      <th>Phone</th>
-                      <th>Role</th>
-                      <th>Address</th>
-                      <th>Created At</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredUsers.length === 0 ? (
-                      <tr><td colSpan="7" style={{ textAlign: 'center', color: '#94a3b8' }}>No user records found</td></tr>
-                    ) : (
-                      filteredUsers.map((u) => (
-                        <tr key={u.userId}>
-                          <td><span className="db-code-cell">{u.userId}</span></td>
-                          <td><strong>{u.name}</strong></td>
-                          <td>{u.email}</td>
-                          <td>{u.phone}</td>
-                          <td>
-                            <span className={`db-status-badge ${u.role === 'admin' ? 'admin' : 'user'}`}>
-                              {u.role}
-                            </span>
-                          </td>
-                          <td style={{ maxWidth: '240px', overflow: 'hidden', textOverflow: 'ellipsis' }}>{u.address}</td>
-                          <td>{new Date(u.createdAt).toLocaleString()}</td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
+        <div className="db-days-accordion">
+          {filteredDays.map((day) => {
+            const isExpanded = Boolean(expandedDays[day.date])
+            const activeTable = activeTablePerDay[day.date] || 'orders'
 
-          {/* TABLE 2: PRODUCTS */}
-          {(activeTab === 'all' || activeTab === 'products') && (
-            <section className="db-table-section">
-              <div className="db-section-header">
-                <h2 className="db-section-title">
-                  📦 2. PRODUCTS TABLE
-                </h2>
-                <span className="db-count-tag">{filteredProducts.length} Records</span>
-              </div>
-              <div className="db-table-responsive">
-                <table className="db-data-table">
-                  <thead>
-                    <tr>
-                      <th>Product ID</th>
-                      <th>Product Name</th>
-                      <th>Category</th>
-                      <th>Price</th>
-                      <th>MRP</th>
-                      <th>Discount</th>
-                      <th>Stock</th>
-                      <th>Availability</th>
-                      <th>Rating</th>
-                      <th>Updated At</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredProducts.length === 0 ? (
-                      <tr><td colSpan="10" style={{ textAlign: 'center', color: '#94a3b8' }}>No product records found</td></tr>
-                    ) : (
-                      filteredProducts.map((p) => (
-                        <tr key={p.productId}>
-                          <td><span className="db-code-cell">{p.productId}</span></td>
-                          <td><strong>{p.productName}</strong></td>
-                          <td>{p.category}</td>
-                          <td style={{ color: '#16a34a', fontWeight: 700 }}>{formatINR(p.price)}</td>
-                          <td style={{ textDecoration: 'line-through', color: '#94a3b8' }}>{formatINR(p.mrp)}</td>
-                          <td>{p.discount}% OFF</td>
-                          <td>{p.stock} units</td>
-                          <td>
-                            <span className={`db-status-badge ${p.availability === 'In Stock' ? 'success' : 'pending'}`}>
-                              {p.availability}
-                            </span>
-                          </td>
-                          <td>⭐ {p.rating}</td>
-                          <td>{new Date(p.updatedAt).toLocaleString()}</td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
+            const usersFiltered = filterRecords(day.userRecords, ['userId', 'name', 'email', 'phone', 'role'])
+            const productsFiltered = filterRecords(day.productRecords, ['productId', 'productName', 'category'])
+            const cartsFiltered = filterRecords(day.cartRecords, ['userId', 'productId', 'productName'])
+            const wishlistsFiltered = filterRecords(day.wishlistRecords, ['userId', 'productId'])
+            const ordersFiltered = filterRecords(day.orderRecords, ['orderId', 'userId', 'items', 'orderStatus', 'paymentStatus'])
+            const paymentsFiltered = filterRecords(day.paymentRecords, ['transactionId', 'orderId', 'userId', 'paymentMethod'])
+            const interactionsFiltered = filterRecords(day.interactionRecords, ['interactionId', 'userId', 'productId', 'interactionType'])
 
-          {/* TABLE 3: CARTS */}
-          {(activeTab === 'all' || activeTab === 'carts') && (
-            <section className="db-table-section">
-              <div className="db-section-header">
-                <h2 className="db-section-title">
-                  🛒 3. CARTS TABLE
-                </h2>
-                <span className="db-count-tag">{filteredCarts.length} Records</span>
-              </div>
-              <div className="db-table-responsive">
-                <table className="db-data-table">
-                  <thead>
-                    <tr>
-                      <th>User ID</th>
-                      <th>Product ID</th>
-                      <th>Quantity</th>
-                      <th>Size</th>
-                      <th>Updated At</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredCarts.length === 0 ? (
-                      <tr><td colSpan="5" style={{ textAlign: 'center', color: '#94a3b8' }}>No cart items currently stored</td></tr>
-                    ) : (
-                      filteredCarts.map((c, i) => (
-                        <tr key={`${c.userId}-${c.productId}-${i}`}>
-                          <td><span className="db-code-cell">{c.userId}</span></td>
-                          <td><span className="db-code-cell">{c.productId}</span> ({c.productName})</td>
-                          <td><strong>x{c.quantity}</strong></td>
-                          <td>{c.size}</td>
-                          <td>{new Date(c.updatedAt).toLocaleString()}</td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
+            return (
+              <div key={day.date} className={`db-day-card ${isExpanded ? 'is-expanded' : ''}`}>
+                {/* Day Header Bar */}
+                <div className="db-day-header" onClick={() => toggleDayExpanded(day.date)}>
+                  <div className="db-day-title">
+                    <span className="expand-icon">{isExpanded ? '▼' : '▶'}</span>
+                    <span className="calendar-icon">📅</span>
+                    <h2>{day.formattedDate}</h2>
+                    <span className="date-badge">{day.date}</span>
+                  </div>
 
-          {/* TABLE 4: WISHLISTS */}
-          {(activeTab === 'all' || activeTab === 'wishlists') && (
-            <section className="db-table-section">
-              <div className="db-section-header">
-                <h2 className="db-section-title">
-                  ❤️ 4. WISHLISTS TABLE
-                </h2>
-                <span className="db-count-tag">{filteredWishlists.length} Records</span>
-              </div>
-              <div className="db-table-responsive">
-                <table className="db-data-table">
-                  <thead>
-                    <tr>
-                      <th>User ID</th>
-                      <th>Product ID</th>
-                      <th>Added At</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredWishlists.length === 0 ? (
-                      <tr><td colSpan="3" style={{ textAlign: 'center', color: '#94a3b8' }}>No wishlist entries stored</td></tr>
-                    ) : (
-                      filteredWishlists.map((w, i) => (
-                        <tr key={`${w.userId}-${w.productId}-${i}`}>
-                          <td><span className="db-code-cell">{w.userId}</span></td>
-                          <td><span className="db-code-cell">{w.productId}</span></td>
-                          <td>{new Date(w.addedAt).toLocaleString()}</td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
+                  {/* Summary Metric Pills for the Day */}
+                  <div className="db-day-metrics-pills">
+                    <div className="metric-pill pill-revenue">
+                      <span className="pill-label">Daily Revenue</span>
+                      <span className="pill-val">{formatINR(day.revenue)}</span>
+                    </div>
+                    <div className="metric-pill pill-orders">
+                      <span className="pill-label">Orders</span>
+                      <span className="pill-val">{day.orders}</span>
+                    </div>
+                    <div className="metric-pill pill-payments">
+                      <span className="pill-label">Payments</span>
+                      <span className="pill-val">{day.payments}</span>
+                    </div>
+                    <div className="metric-pill pill-users">
+                      <span className="pill-label">New Users</span>
+                      <span className="pill-val">{day.users}</span>
+                    </div>
+                    <div className="metric-pill pill-products">
+                      <span className="pill-label">Products</span>
+                      <span className="pill-val">{day.productsUpdated}</span>
+                    </div>
+                    <div className="metric-pill pill-interactions">
+                      <span className="pill-label">Interactions</span>
+                      <span className="pill-val">{day.interactions}</span>
+                    </div>
+                  </div>
+                </div>
 
-          {/* TABLE 5: ORDERS */}
-          {(activeTab === 'all' || activeTab === 'orders') && (
-            <section className="db-table-section">
-              <div className="db-section-header">
-                <h2 className="db-section-title">
-                  📜 5. ORDERS TABLE
-                </h2>
-                <span className="db-count-tag">{filteredOrders.length} Records</span>
-              </div>
-              <div className="db-table-responsive">
-                <table className="db-data-table">
-                  <thead>
-                    <tr>
-                      <th>Order ID</th>
-                      <th>User ID</th>
-                      <th>Items</th>
-                      <th>Subtotal</th>
-                      <th>Shipping</th>
-                      <th>Total</th>
-                      <th>Payment Status</th>
-                      <th>Order Status</th>
-                      <th>Created At</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredOrders.length === 0 ? (
-                      <tr><td colSpan="9" style={{ textAlign: 'center', color: '#94a3b8' }}>No order records stored</td></tr>
-                    ) : (
-                      filteredOrders.map((o) => (
-                        <tr key={o.orderId}>
-                          <td><span className="db-code-cell">{o.orderId}</span></td>
-                          <td><span className="db-code-cell">{o.userId}</span></td>
-                          <td style={{ maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis' }}>{o.items}</td>
-                          <td>{formatINR(o.subtotal)}</td>
-                          <td>{formatINR(o.shipping)}</td>
-                          <td><strong>{formatINR(o.total)}</strong></td>
-                          <td>
-                            <span className={`db-status-badge ${o.paymentStatus === 'Paid' ? 'success' : 'pending'}`}>
-                              {o.paymentStatus}
-                            </span>
-                          </td>
-                          <td>
-                            <span className="db-status-badge user">
-                              {o.orderStatus}
-                            </span>
-                          </td>
-                          <td>{new Date(o.createdAt).toLocaleString()}</td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
+                {/* Day Content Body (When Expanded) */}
+                {isExpanded && (
+                  <div className="db-day-body">
+                    {/* Secondary Navigation Tabs for the 7 Database Tables on this Date */}
+                    <div className="db-day-table-tabs">
+                      <button
+                        type="button"
+                        className={`table-tab-btn ${activeTable === 'orders' ? 'active' : ''}`}
+                        onClick={() => setDayActiveTable(day.date, 'orders')}
+                      >
+                        📦 ORDERS ({ordersFiltered.length})
+                      </button>
+                      <button
+                        type="button"
+                        className={`table-tab-btn ${activeTable === 'payments' ? 'active' : ''}`}
+                        onClick={() => setDayActiveTable(day.date, 'payments')}
+                      >
+                        💳 PAYMENTS ({paymentsFiltered.length})
+                      </button>
+                      <button
+                        type="button"
+                        className={`table-tab-btn ${activeTable === 'users' ? 'active' : ''}`}
+                        onClick={() => setDayActiveTable(day.date, 'users')}
+                      >
+                        👤 USERS ({usersFiltered.length})
+                      </button>
+                      <button
+                        type="button"
+                        className={`table-tab-btn ${activeTable === 'products' ? 'active' : ''}`}
+                        onClick={() => setDayActiveTable(day.date, 'products')}
+                      >
+                        🏷️ PRODUCTS ({productsFiltered.length})
+                      </button>
+                      <button
+                        type="button"
+                        className={`table-tab-btn ${activeTable === 'carts' ? 'active' : ''}`}
+                        onClick={() => setDayActiveTable(day.date, 'carts')}
+                      >
+                        🛒 CARTS ({cartsFiltered.length})
+                      </button>
+                      <button
+                        type="button"
+                        className={`table-tab-btn ${activeTable === 'wishlists' ? 'active' : ''}`}
+                        onClick={() => setDayActiveTable(day.date, 'wishlists')}
+                      >
+                        ❤️ WISHLISTS ({wishlistsFiltered.length})
+                      </button>
+                      <button
+                        type="button"
+                        className={`table-tab-btn ${activeTable === 'interactions' ? 'active' : ''}`}
+                        onClick={() => setDayActiveTable(day.date, 'interactions')}
+                      >
+                        👁️ INTERACTIONS ({interactionsFiltered.length})
+                      </button>
+                    </div>
 
-          {/* TABLE 6: PAYMENT TRANSACTIONS */}
-          {(activeTab === 'all' || activeTab === 'payments') && (
-            <section className="db-table-section">
-              <div className="db-section-header">
-                <h2 className="db-section-title">
-                  💳 6. PAYMENT TRANSACTIONS TABLE
-                </h2>
-                <span className="db-count-tag">{filteredPayments.length} Records</span>
-              </div>
-              <div className="db-table-responsive">
-                <table className="db-data-table">
-                  <thead>
-                    <tr>
-                      <th>Transaction ID</th>
-                      <th>Order ID</th>
-                      <th>User ID</th>
-                      <th>Amount</th>
-                      <th>Payment Method</th>
-                      <th>Status</th>
-                      <th>Verified</th>
-                      <th>Created At</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredPayments.length === 0 ? (
-                      <tr><td colSpan="8" style={{ textAlign: 'center', color: '#94a3b8' }}>No payment records stored</td></tr>
-                    ) : (
-                      filteredPayments.map((p) => (
-                        <tr key={p.transactionId}>
-                          <td><span className="db-code-cell">{p.transactionId}</span></td>
-                          <td><span className="db-code-cell">{p.orderId}</span></td>
-                          <td><span className="db-code-cell">{p.userId}</span></td>
-                          <td><strong>{formatINR(p.amount)}</strong></td>
-                          <td>{p.paymentMethod}</td>
-                          <td>
-                            <span className={`db-status-badge ${p.status === 'SUCCEEDED' ? 'success' : 'pending'}`}>
-                              {p.status}
-                            </span>
-                          </td>
-                          <td>{p.verified ? '✅ Verified' : '⏳ Pending'}</td>
-                          <td>{new Date(p.createdAt).toLocaleString()}</td>
-                        </tr>
-                      ))
+                    {/* Table 1: ORDERS */}
+                    {activeTable === 'orders' && (
+                      <div className="table-responsive-wrapper">
+                        {ordersFiltered.length === 0 ? (
+                          <div className="no-table-data">No orders recorded for {day.formattedDate}.</div>
+                        ) : (
+                          <table className="db-table">
+                            <thead>
+                              <tr>
+                                <th>Date</th>
+                                <th>Order ID</th>
+                                <th>User ID</th>
+                                <th>Items</th>
+                                <th>Subtotal</th>
+                                <th>Shipping</th>
+                                <th>Total</th>
+                                <th>Payment Status</th>
+                                <th>Order Status</th>
+                                <th>Created At</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {ordersFiltered.map(o => (
+                                <tr key={o.orderId}>
+                                  <td><span className="tag-date">{day.date}</span></td>
+                                  <td><strong>{o.orderId}</strong></td>
+                                  <td>{o.userId}</td>
+                                  <td style={{ maxWidth: '240px', fontSize: '0.85rem' }}>{o.items}</td>
+                                  <td>{formatINR(o.subtotal)}</td>
+                                  <td>{o.shipping === 0 ? 'FREE' : formatINR(o.shipping)}</td>
+                                  <td><strong style={{ color: '#10b981' }}>{formatINR(o.total)}</strong></td>
+                                  <td><span className="badge-status status-success">{o.paymentStatus}</span></td>
+                                  <td><span className="badge-status status-info">{o.orderStatus}</span></td>
+                                  <td>{new Date(o.createdAt).toLocaleTimeString()}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
+                      </div>
                     )}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
 
-          {/* TABLE 7: PRODUCT INTERACTIONS */}
-          {(activeTab === 'all' || activeTab === 'interactions') && (
-            <section className="db-table-section">
-              <div className="db-section-header">
-                <h2 className="db-section-title">
-                  ⚡ 7. PRODUCT INTERACTIONS TABLE
-                </h2>
-                <span className="db-count-tag">{filteredInteractions.length} Records</span>
-              </div>
-              <div className="db-table-responsive">
-                <table className="db-data-table">
-                  <thead>
-                    <tr>
-                      <th>Interaction ID</th>
-                      <th>User ID</th>
-                      <th>Product ID</th>
-                      <th>Interaction Type</th>
-                      <th>Timestamp</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredInteractions.length === 0 ? (
-                      <tr><td colSpan="5" style={{ textAlign: 'center', color: '#94a3b8' }}>No interaction logs recorded</td></tr>
-                    ) : (
-                      filteredInteractions.map((i) => (
-                        <tr key={i.interactionId}>
-                          <td><span className="db-code-cell">{i.interactionId}</span></td>
-                          <td><span className="db-code-cell">{i.userId}</span></td>
-                          <td><span className="db-code-cell">{i.productId}</span></td>
-                          <td>
-                            <span className="db-status-badge user">
-                              {i.interactionType}
-                            </span>
-                          </td>
-                          <td>{new Date(i.timestamp).toLocaleString()}</td>
-                        </tr>
-                      ))
+                    {/* Table 2: PAYMENTS */}
+                    {activeTable === 'payments' && (
+                      <div className="table-responsive-wrapper">
+                        {paymentsFiltered.length === 0 ? (
+                          <div className="no-table-data">No payments recorded for {day.formattedDate}.</div>
+                        ) : (
+                          <table className="db-table">
+                            <thead>
+                              <tr>
+                                <th>Date</th>
+                                <th>Transaction ID</th>
+                                <th>Order ID</th>
+                                <th>User ID</th>
+                                <th>Amount</th>
+                                <th>Payment Method</th>
+                                <th>Status</th>
+                                <th>Verified</th>
+                                <th>Created At</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {paymentsFiltered.map(p => (
+                                <tr key={p.transactionId}>
+                                  <td><span className="tag-date">{day.date}</span></td>
+                                  <td><strong>{p.transactionId}</strong></td>
+                                  <td>{p.orderId}</td>
+                                  <td>{p.userId}</td>
+                                  <td><strong>{formatINR(p.amount)}</strong></td>
+                                  <td>{p.paymentMethod}</td>
+                                  <td><span className="badge-status status-success">{p.status}</span></td>
+                                  <td>{p.verified ? '✅ Verified' : '⏳ Pending'}</td>
+                                  <td>{new Date(p.createdAt).toLocaleTimeString()}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
+                      </div>
                     )}
-                  </tbody>
-                </table>
+
+                    {/* Table 3: USERS */}
+                    {activeTable === 'users' && (
+                      <div className="table-responsive-wrapper">
+                        {usersFiltered.length === 0 ? (
+                          <div className="no-table-data">No new users registered on {day.formattedDate}.</div>
+                        ) : (
+                          <table className="db-table">
+                            <thead>
+                              <tr>
+                                <th>Date</th>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Role</th>
+                                <th>Address</th>
+                                <th>Created At</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {usersFiltered.map(u => (
+                                <tr key={u.userId}>
+                                  <td><span className="tag-date">{day.date}</span></td>
+                                  <td><strong>{u.userId}</strong></td>
+                                  <td>{u.name}</td>
+                                  <td>{u.email}</td>
+                                  <td>{u.phone}</td>
+                                  <td><span className={`badge-role ${u.role}`}>{u.role}</span></td>
+                                  <td style={{ maxWidth: '200px', fontSize: '0.85rem' }}>{u.address}</td>
+                                  <td>{new Date(u.createdAt).toLocaleTimeString()}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Table 4: PRODUCTS */}
+                    {activeTable === 'products' && (
+                      <div className="table-responsive-wrapper">
+                        {productsFiltered.length === 0 ? (
+                          <div className="no-table-data">No product updates on {day.formattedDate}.</div>
+                        ) : (
+                          <table className="db-table">
+                            <thead>
+                              <tr>
+                                <th>Date</th>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>MRP</th>
+                                <th>Discount</th>
+                                <th>Stock</th>
+                                <th>Availability</th>
+                                <th>Rating</th>
+                                <th>Updated At</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {productsFiltered.map(p => (
+                                <tr key={p.productId}>
+                                  <td><span className="tag-date">{day.date}</span></td>
+                                  <td><strong>{p.productId}</strong></td>
+                                  <td>{p.productName}</td>
+                                  <td>{p.category}</td>
+                                  <td><strong>{formatINR(p.price)}</strong></td>
+                                  <td>{formatINR(p.mrp)}</td>
+                                  <td>{p.discount}%</td>
+                                  <td>{p.stock}</td>
+                                  <td><span className="badge-status status-success">{p.availability}</span></td>
+                                  <td>⭐ {p.rating}</td>
+                                  <td>{new Date(p.updatedAt).toLocaleTimeString()}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Table 5: CARTS */}
+                    {activeTable === 'carts' && (
+                      <div className="table-responsive-wrapper">
+                        {cartsFiltered.length === 0 ? (
+                          <div className="no-table-data">No cart activity recorded for {day.formattedDate}.</div>
+                        ) : (
+                          <table className="db-table">
+                            <thead>
+                              <tr>
+                                <th>Date</th>
+                                <th>User ID</th>
+                                <th>Product ID</th>
+                                <th>Product Name</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Size</th>
+                                <th>Updated At</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {cartsFiltered.map((c, idx) => (
+                                <tr key={idx}>
+                                  <td><span className="tag-date">{day.date}</span></td>
+                                  <td>{c.userId}</td>
+                                  <td><strong>{c.productId}</strong></td>
+                                  <td>{c.productName}</td>
+                                  <td>{formatINR(c.price)}</td>
+                                  <td>{c.quantity}</td>
+                                  <td>{c.size}</td>
+                                  <td>{new Date(c.updatedAt).toLocaleTimeString()}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Table 6: WISHLISTS */}
+                    {activeTable === 'wishlists' && (
+                      <div className="table-responsive-wrapper">
+                        {wishlistsFiltered.length === 0 ? (
+                          <div className="no-table-data">No wishlist activity recorded for {day.formattedDate}.</div>
+                        ) : (
+                          <table className="db-table">
+                            <thead>
+                              <tr>
+                                <th>Date</th>
+                                <th>User ID</th>
+                                <th>Product ID</th>
+                                <th>Added At</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {wishlistsFiltered.map((w, idx) => (
+                                <tr key={idx}>
+                                  <td><span className="tag-date">{day.date}</span></td>
+                                  <td>{w.userId}</td>
+                                  <td><strong>{w.productId}</strong></td>
+                                  <td>{new Date(w.addedAt).toLocaleTimeString()}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Table 7: PRODUCT INTERACTIONS */}
+                    {activeTable === 'interactions' && (
+                      <div className="table-responsive-wrapper">
+                        {interactionsFiltered.length === 0 ? (
+                          <div className="no-table-data">No product interactions on {day.formattedDate}.</div>
+                        ) : (
+                          <table className="db-table">
+                            <thead>
+                              <tr>
+                                <th>Date</th>
+                                <th>Interaction ID</th>
+                                <th>User ID</th>
+                                <th>Product ID</th>
+                                <th>Type</th>
+                                <th>Timestamp</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {interactionsFiltered.map(i => (
+                                <tr key={i.interactionId}>
+                                  <td><span className="tag-date">{day.date}</span></td>
+                                  <td><strong>{i.interactionId}</strong></td>
+                                  <td>{i.userId}</td>
+                                  <td>{i.productId}</td>
+                                  <td><span className="badge-status status-info">{i.interactionType}</span></td>
+                                  <td>{new Date(i.timestamp).toLocaleTimeString()}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
-            </section>
-          )}
-        </>
+            )
+          })}
+        </div>
       )}
     </div>
   )

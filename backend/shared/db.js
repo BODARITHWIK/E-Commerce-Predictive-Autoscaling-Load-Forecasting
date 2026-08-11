@@ -1011,6 +1011,117 @@ class DatabaseAdapter extends EventEmitter {
     }))
   }
 
+  // --- DAY-WISE DATABASE SUMMARY ---
+  async getDailyDatabaseSummary() {
+    const users = await this.getUsersTable()
+    const products = await this.getProductsTable()
+    const carts = await this.getCartsTable()
+    const wishlists = await this.getWishlistsTable()
+    const orders = await this.getOrdersTable()
+    const payments = await this.getPaymentsTable()
+    const interactions = await this.getInteractionsTable()
+
+    const extractDateKey = (dateStr) => {
+      if (!dateStr) return new Date().toISOString().split('T')[0]
+      try {
+        const d = new Date(dateStr)
+        if (isNaN(d.getTime())) return new Date().toISOString().split('T')[0]
+        return d.toISOString().split('T')[0]
+      } catch {
+        return new Date().toISOString().split('T')[0]
+      }
+    }
+
+    const formatDisplayDate = (dateKey) => {
+      const [year, month, day] = dateKey.split('-')
+      const months = [
+        'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
+        'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'
+      ]
+      const monthIdx = parseInt(month, 10) - 1
+      const monthName = months[monthIdx] || 'UNKNOWN'
+      return `${day} ${monthName} ${year}`
+    }
+
+    const dayMap = new Map()
+
+    const getOrCreateDay = (dateKey) => {
+      if (!dayMap.has(dateKey)) {
+        dayMap.set(dateKey, {
+          date: dateKey,
+          formattedDate: formatDisplayDate(dateKey),
+          users: 0,
+          orders: 0,
+          payments: 0,
+          revenue: 0,
+          productsUpdated: 0,
+          cartActivity: 0,
+          wishlistActivity: 0,
+          interactions: 0,
+          userRecords: [],
+          productRecords: [],
+          cartRecords: [],
+          wishlistRecords: [],
+          orderRecords: [],
+          paymentRecords: [],
+          interactionRecords: []
+        })
+      }
+      return dayMap.get(dateKey)
+    }
+
+    // Always ensure today's date exists in map
+    const todayKey = new Date().toISOString().split('T')[0]
+    getOrCreateDay(todayKey)
+
+    users.forEach(u => {
+      const d = getOrCreateDay(extractDateKey(u.createdAt))
+      d.userRecords.push(u)
+      d.users = d.userRecords.length
+    })
+
+    products.forEach(p => {
+      const d = getOrCreateDay(extractDateKey(p.updatedAt || p.createdAt))
+      d.productRecords.push(p)
+      d.productsUpdated = d.productRecords.length
+    })
+
+    carts.forEach(c => {
+      const d = getOrCreateDay(extractDateKey(c.updatedAt))
+      d.cartRecords.push(c)
+      d.cartActivity = d.cartRecords.length
+    })
+
+    wishlists.forEach(w => {
+      const d = getOrCreateDay(extractDateKey(w.addedAt || w.updatedAt))
+      d.wishlistRecords.push(w)
+      d.wishlistActivity = d.wishlistRecords.length
+    })
+
+    orders.forEach(o => {
+      const d = getOrCreateDay(extractDateKey(o.createdAt))
+      d.orderRecords.push(o)
+      d.orders = d.orderRecords.length
+      d.revenue += Number(o.total || o.subtotal || 0)
+    })
+
+    payments.forEach(p => {
+      const d = getOrCreateDay(extractDateKey(p.createdAt))
+      d.paymentRecords.push(p)
+      d.payments = d.paymentRecords.length
+    })
+
+    interactions.forEach(i => {
+      const d = getOrCreateDay(extractDateKey(i.timestamp || i.createdAt))
+      d.interactionRecords.push(i)
+      d.interactions = d.interactionRecords.length
+    })
+
+    // Sort days in descending chronological order (newest date first)
+    const sortedDays = Array.from(dayMap.values()).sort((a, b) => b.date.localeCompare(a.date))
+    return sortedDays
+  }
+
   // --- ADMIN ANALYTICS ---
   async getAnalytics() {
     const products = await this.getProducts()

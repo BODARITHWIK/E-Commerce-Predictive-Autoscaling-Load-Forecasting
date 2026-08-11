@@ -8,5 +8,6 @@ export const databaseService = {
   getOrders: () => request('/admin/database/orders'),
   getPayments: () => request('/admin/database/payments'),
   getInteractions: () => request('/admin/database/interactions'),
-  getAll: () => request('/admin/database/all')
+  getAll: () => request('/admin/database/all'),
+  getDaily: () => request('/admin/database/daily')
 }

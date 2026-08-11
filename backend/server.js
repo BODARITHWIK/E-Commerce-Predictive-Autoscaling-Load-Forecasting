@@ -324,6 +324,16 @@ app.get('/api/admin/database/interactions', async (req, res) => {
   }
 })
 
+app.get('/api/admin/database/daily', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const days = await db.getDailyDatabaseSummary()
+    res.json({ success: true, count: days.length, days })
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
 // --- OLS LINEAR REGRESSION FORECASTING SUBSYSTEM ---
 function calculateOlsForecast(metricsHistory = []) {
   const dataPoints = metricsHistory.slice(-60)
