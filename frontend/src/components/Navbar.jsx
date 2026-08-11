@@ -288,19 +288,6 @@ export default function Navbar() {
             <div className="nav-cat-item">
               <Link to="/products?category=Beauty" className="cat-link">BEAUTY</Link>
             </div>
-
-            <div className="nav-cat-item">
-              <Link to="/monitoring" className="cat-link" style={{ color: '#4f46e5', fontWeight: 800 }}>⚡ AUTOSCALING</Link>
-              <div className="mega-menu" style={{ minWidth: '220px', padding: '1rem 1.25rem' }}>
-                <div className="mega-col" style={{ width: '100%' }}>
-                  <div className="mega-heading" style={{ color: '#4f46e5' }}>AUTOSCALING SUBSYSTEMS</div>
-                  <Link to="/monitoring">📊 Load Monitoring</Link>
-                  <Link to="/forecasting">📈 Load Forecasting</Link>
-                  <Link to="/autoscaling">⚙️ Predictive Autoscaling</Link>
-                  <Link to="/scaling-history">📜 Scaling History</Link>
-                </div>
-              </div>
-            </div>
           </nav>
 
           {/* Right Utility Icons */}
