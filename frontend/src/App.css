@@ -1,0 +1,189 @@
+:root {
+  color-scheme: light;
+  font-family: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #ffffff;
+  color: #282c3f;
+
+  /* Myntra / Paperly Theme Tokens */
+  --myntra-pink: #ff3f6c;
+  --myntra-pink-hover: #e6335c;
+  --myntra-dark: #282c3f;
+  --myntra-muted: #696e79;
+  --myntra-light-gray: #94969f;
+  --myntra-border: #eaeaec;
+  --myntra-bg: #f5f5f6;
+  --myntra-light-pink: #fff1f4;
+  --myntra-orange: #ff905a;
+  --myntra-green: #03a685;
+  --myntra-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  color: #282c3f;
+}
+
+body {
+  background-color: #ffffff;
+  color: #282c3f;
+  font-family: 'Assistant', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+.app-main {
+  flex: 1;
+  width: min(1280px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+  background-color: #ffffff;
+}
+
+.page {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  color: #282c3f;
+}
+
+.page-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.product-grid {
+  display: grid;
+  gap: 1.5rem 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #282c3f;
+}
+
+.muted {
+  color: #696e79;
+}
+
+/* Primary Myntra Buttons */
+.btn-myntra-primary {
+  background-color: #ff3f6c;
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-myntra-primary:hover {
+  background-color: #e6335c;
+}
+
+.btn-myntra-secondary {
+  background-color: #ffffff;
+  color: #282c3f;
+  border: 1px solid #eaeaec;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.btn-myntra-secondary:hover {
+  border-color: #282c3f;
+}
+
+/* Category Filter Bar */
+.category-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.category-pill-btn {
+  border: 1px solid #eaeaec;
+  background: #ffffff;
+  color: #282c3f;
+  padding: 0.45rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.category-pill-btn:hover {
+  border-color: #ff3f6c;
+  color: #ff3f6c;
+}
+
+.category-pill-btn.active {
+  background: #ff3f6c;
+  color: #ffffff;
+  border-color: #ff3f6c;
+}

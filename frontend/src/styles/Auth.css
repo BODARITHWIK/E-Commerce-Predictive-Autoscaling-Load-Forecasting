@@ -1,0 +1,840 @@
+/* ==========================================================================
+   ANIMATED 3D LOGIN & REGISTER AUTH STYLES
+   Inspired by modern 3D Login Form Animation design
+   ========================================================================== */
+
+.auth-page-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+  position: relative;
+  perspective: 1200px;
+  padding: 2.5rem 1rem;
+  overflow: hidden;
+}
+
+/* Background Atmospheric Glowing Blobs */
+.auth-blob-1,
+.auth-blob-2 {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  opacity: 0.45;
+  z-index: 0;
+  animation: blobFloat 12s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-blob-1 {
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, #ff8c42 0%, #ff5722 100%);
+  top: 5%;
+  left: 15%;
+}
+
+.auth-blob-2 {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #7c3aed 0%, #3b82f6 100%);
+  bottom: 5%;
+  right: 15%;
+  animation-delay: -6s;
+}
+
+@keyframes blobFloat {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.1); }
+  100% { transform: translate(-20px, 30px) scale(0.95); }
+}
+
+/* 3D Glassmorphic Auth Card */
+.auth-card-3d {
+  width: 100%;
+  max-width: 460px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 28px;
+  padding: 0;
+  box-shadow: 
+    0 30px 80px -15px rgba(16, 32, 58, 0.22),
+    0 15px 35px -10px rgba(255, 123, 0, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rotateX, 0deg)) rotateY(var(--rotateY, 0deg)) translateZ(0);
+  transition: transform 0.2s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.auth-card-3d.admin-mode {
+  box-shadow: 
+    0 30px 80px -15px rgba(33, 7, 38, 0.3),
+    0 15px 35px -10px rgba(124, 58, 237, 0.28);
+  border-color: rgba(124, 58, 237, 0.25);
+}
+
+.auth-card-3d:hover {
+  box-shadow: 
+    0 40px 100px -20px rgba(16, 32, 58, 0.3),
+    0 20px 45px -10px rgba(255, 123, 0, 0.3);
+}
+
+/* Dynamic Reflection Sheen */
+.auth-card-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 80%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 20;
+}
+
+.auth-card-3d:hover::before {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   HERO STAGE BANNER (ANIMATED CHARACTER STAGE - MATCHING REFERENCE IMAGE)
+   ========================================================================== */
+
+.auth-hero-banner {
+  background: linear-gradient(135deg, #ff9800 0%, #ff5722 50%, #e65100 100%);
+  border-radius: 28px 28px 0 0;
+  padding: 1.25rem 1.5rem 0.5rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.12);
+  transition: background 0.5s ease;
+}
+
+.admin-mode .auth-hero-banner {
+  background: linear-gradient(135deg, #4a154b 0%, #7c3aed 50%, #3b82f6 100%);
+}
+
+.hero-banner-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.18);
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  margin-bottom: 0.5rem;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Character Stage Layout */
+.character-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 210px;
+  margin-top: -10px;
+}
+
+.stage-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, transparent 70%);
+  bottom: 10px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.stage-platform {
+  position: absolute;
+  width: 200px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 50%;
+  bottom: 8px;
+  filter: blur(4px);
+}
+
+/* Floating Particles inside Stage */
+.floating-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  animation: floatParticle 4s infinite ease-in-out;
+}
+
+.floating-particle.p1 { width: 8px; height: 8px; left: 15%; top: 30%; animation-duration: 3.5s; }
+.floating-particle.p2 { width: 6px; height: 6px; right: 18%; top: 25%; animation-duration: 4.8s; }
+.floating-particle.p3 { width: 10px; height: 10px; right: 25%; bottom: 40%; animation-duration: 4.1s; }
+
+@keyframes floatParticle {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+  50% { transform: translateY(-18px) scale(1.3); opacity: 0.9; }
+}
+
+/* Character Wrapper & Speech Bubble */
+.character-wrapper {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.character-svg {
+  filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Character Speech Bubble */
+.character-speech-bubble {
+  position: absolute;
+  top: -38px;
+  background: #ffffff;
+  color: #10203a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+  animation: bubblePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 10;
+}
+
+.character-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0 6px;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+}
+
+@keyframes bubblePop {
+  0% { transform: scale(0.7) translateY(10px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.admin-crown-badge {
+  position: absolute;
+  top: -12px;
+  left: -20px;
+  background: #ffd700;
+  color: #10203a;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  z-index: 12;
+  animation: crownPulse 2s infinite ease-in-out;
+}
+
+@keyframes crownPulse {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3px) scale(1.08); }
+}
+
+.success-jump .character-svg {
+  animation: characterJump 0.6s ease;
+}
+
+@keyframes characterJump {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-25px) scale(1.05); }
+}
+
+.briefcase-group {
+  animation: floatBriefcase 3.5s ease-in-out infinite;
+}
+
+@keyframes floatBriefcase {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ==========================================================================
+   FORM & CONTENT SECTION
+   ========================================================================== */
+
+.auth-card-content {
+  padding: 1.8rem 2rem 2.2rem;
+}
+
+.auth-role-tabs {
+  display: flex;
+  background: rgba(16, 32, 58, 0.06);
+  padding: 5px;
+  border-radius: 18px;
+  margin: 1.5rem 2rem 1.2rem;
+  gap: 5px;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  padding: 0.65rem 0.5rem;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: #5d6a84;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.auth-tab-btn.active {
+  background: #ffffff;
+  color: #ff5722;
+  box-shadow: 0 4px 12px rgba(16, 32, 58, 0.1);
+}
+
+.auth-tab-btn.active.admin {
+  color: #7c3aed;
+}
+
+.auth-header {
+  text-align: center;
+  margin: 0 2rem 1.2rem;
+}
+
+.auth-title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin: 0 0 0.3rem;
+  color: #10203a;
+  letter-spacing: -0.5px;
+}
+
+.admin-mode .auth-title {
+  color: #4a154b;
+}
+
+.auth-subtitle {
+  color: #64748b;
+  font-size: 0.88rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Error Banner */
+.auth-error-banner {
+  margin: 0 2rem 1rem;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Auth Form & Fields */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 0 2rem;
+}
+
+.auth-input-field {
+  position: relative;
+  width: 100%;
+}
+
+.auth-input-icon {
+  position: absolute;
+  left: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 1.1rem;
+  transition: color 0.25s ease;
+  pointer-events: none;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.9rem 1.1rem 0.9rem 2.9rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(16, 32, 58, 0.12);
+  background: rgba(248, 250, 252, 0.9);
+  color: #0f172a;
+  font-size: 0.92rem;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+  box-shadow: inset 0 2px 4px rgba(16, 32, 58, 0.02);
+}
+
+.auth-input:focus {
+  border-color: #ff5722;
+  background: #ffffff;
+  box-shadow: 
+    0 0 0 4px rgba(255, 87, 34, 0.18),
+    0 8px 20px rgba(255, 87, 34, 0.12);
+}
+
+.admin-mode .auth-input:focus {
+  border-color: #7c3aed;
+  box-shadow: 
+    0 0 0 4px rgba(124, 58, 237, 0.18),
+    0 8px 20px rgba(124, 58, 237, 0.12);
+}
+
+.auth-input:focus ~ .auth-input-icon,
+.auth-input-field:focus-within .auth-input-icon {
+  color: #ff5722;
+}
+
+.admin-mode .auth-input-field:focus-within .auth-input-icon {
+  color: #7c3aed;
+}
+
+.auth-select {
+  appearance: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: #10203a;
+}
+
+/* Password Visibility Toggle Button */
+.password-toggle-btn {
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.password-toggle-btn:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.15);
+}
+
+/* Form Options (Remember Me / Forgot Password) */
+.auth-form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-top: -0.2rem;
+}
+
+.remember-me-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.forgot-pass-link {
+  color: #ff5722;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.admin-mode .forgot-pass-link {
+  color: #7c3aed;
+}
+
+.forgot-pass-link:hover {
+  text-decoration: underline;
+}
+
+/* Submit Button */
+.auth-submit-btn {
+  width: 100%;
+  padding: 0.95rem;
+  margin-top: 0.3rem;
+  border-radius: 16px;
+  border: none;
+  background: linear-gradient(135deg, #ff8c42 0%, #ff5722 100%);
+  color: #ffffff;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 25px rgba(255, 87, 34, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-submit-btn.admin-btn {
+  background: linear-gradient(135deg, #7c3aed 0%, #4a154b 100%);
+  box-shadow: 0 12px 25px rgba(124, 58, 237, 0.35);
+}
+
+.auth-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.auth-submit-btn:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 16px 32px rgba(255, 87, 34, 0.45);
+}
+
+.auth-submit-btn.admin-btn:hover {
+  box-shadow: 0 16px 32px rgba(124, 58, 237, 0.45);
+}
+
+.auth-submit-btn:hover::before {
+  left: 100%;
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Fast 1-Click Demo Section */
+.auth-demo-section {
+  margin: 1.5rem 2rem 0;
+  padding-top: 1rem;
+  border-top: 1px dashed rgba(16, 32, 58, 0.12);
+}
+
+.auth-demo-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748b;
+  margin: 0 0 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.auth-demo-chips {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-demo-btn {
+  flex: 1;
+  padding: 0.6rem 0.5rem;
+  border-radius: 14px;
+  border: 1px solid rgba(16, 32, 58, 0.12);
+  background: rgba(241, 245, 249, 0.8);
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.auth-demo-btn:hover {
+  background: #ffffff;
+  border-color: #ff5722;
+  color: #ff5722;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 87, 34, 0.15);
+}
+
+.auth-demo-btn.admin:hover {
+  border-color: #7c3aed;
+  color: #7c3aed;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+}
+
+.auth-footer {
+  text-align: center;
+  padding: 1.2rem 2rem 1.8rem;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.auth-footer a {
+  color: #ff5722;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-mode .auth-footer a {
+  color: #7c3aed;
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+  .auth-card-3d {
+    border-radius: 22px;
+  }
+  .auth-role-tabs,
+  .auth-header,
+  .auth-form,
+  .auth-error-banner,
+  .auth-demo-section,
+  .auth-footer {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+    margin-left: 1.2rem;
+    margin-right: 1.2rem;
+  }
+  .character-stage {
+    height: 180px;
+  }
+  .auth-demo-chips {
+    flex-direction: column;
+  }
+}
+
+/* ==========================================================================
+   OTP AUTHENTICATION & METHOD STYLES
+   ========================================================================== */
+
+/* Auth Mode Toggle Bar (Password vs OTP) */
+.auth-method-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 2rem 1rem;
+  padding: 4px;
+  background: rgba(16, 32, 58, 0.04);
+  border-radius: 12px;
+}
+
+.auth-method-btn {
+  flex: 1;
+  padding: 0.5rem 0.8rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.auth-method-btn.active {
+  background: #ffffff;
+  color: #ff5722;
+  box-shadow: 0 2px 8px rgba(16, 32, 58, 0.08);
+}
+
+.admin-mode .auth-method-btn.active {
+  color: #7c3aed;
+}
+
+/* Live OTP Simulated Notification Toast */
+.otp-toast-banner {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+  margin: 0 2rem 1.2rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  animation: toastSlideDown 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes toastSlideDown {
+  0% { transform: translateY(-15px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.otp-toast-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.otp-toast-title {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.otp-toast-code-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.otp-toast-code {
+  font-size: 1.25rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  padding: 0.1rem 0.6rem;
+  border-radius: 8px;
+  border: 1px dashed rgba(56, 189, 248, 0.4);
+}
+
+.otp-toast-autofill-btn {
+  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+  color: #ffffff;
+  border: none;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.otp-toast-autofill-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.4);
+}
+
+/* 6-Digit Segmented OTP Input Grid */
+.otp-segmented-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.otp-segmented-grid {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+}
+
+.otp-digit-box {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0f172a;
+  background: #ffffff;
+  border: 2px solid rgba(16, 32, 58, 0.15);
+  border-radius: 14px;
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.otp-digit-box:focus {
+  border-color: #ff5722;
+  box-shadow: 0 0 0 4px rgba(255, 87, 34, 0.2), 0 8px 16px rgba(255, 87, 34, 0.15);
+  transform: translateY(-2px);
+}
+
+.admin-mode .otp-digit-box:focus {
+  border-color: #7c3aed;
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.2), 0 8px 16px rgba(124, 58, 237, 0.15);
+}
+
+.otp-digit-box.filled {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.04);
+}
+
+/* OTP Resend Timer & Actions */
+.otp-timer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.resend-otp-btn {
+  background: none;
+  border: none;
+  color: #ff5722;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.admin-mode .resend-otp-btn {
+  color: #7c3aed;
+}
+
+.resend-otp-btn:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.resend-otp-btn:not(:disabled):hover {
+  text-decoration: underline;
+}
+
+/* Change Phone/Email link */
+.change-contact-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.4rem;
+  text-decoration: underline;
+}
+
+.change-contact-btn:hover {
+  color: #0f172a;
+}
+

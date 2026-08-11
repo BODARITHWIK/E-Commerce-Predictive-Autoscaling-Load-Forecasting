@@ -1,0 +1,74 @@
+[
+  {
+    "timestamp": "2026-08-11T04:44:44.640Z",
+    "decision": "SCALE_UP",
+    "currentInstances": 4,
+    "recommendedInstances": 5,
+    "predictedLoad": 360,
+    "capacityPercentage": 90,
+    "reason": "Predicted workload (360 units) exceeds 80% capacity threshold (90% utilization)"
+  },
+  {
+    "timestamp": "2026-08-11T04:44:44.637Z",
+    "decision": "MAINTAIN",
+    "currentInstances": 4,
+    "recommendedInstances": 4,
+    "predictedLoad": 240,
+    "capacityPercentage": 60,
+    "reason": "Predicted workload (240 units) is within optimal 30-80% capacity range (60% utilization)"
+  },
+  {
+    "timestamp": "2026-08-11T04:44:44.632Z",
+    "decision": "SCALE_DOWN",
+    "currentInstances": 4,
+    "recommendedInstances": 2,
+    "predictedLoad": 80,
+    "capacityPercentage": 20,
+    "reason": "Predicted workload (80 units) is below 30% capacity threshold (20% utilization)"
+  },
+  {
+    "timestamp": "2026-08-11T04:44:33.757Z",
+    "decision": "MAINTAIN",
+    "currentInstances": 4,
+    "recommendedInstances": 4,
+    "predictedLoad": 145,
+    "capacityPercentage": 36,
+    "reason": "Predicted workload (145 units) is within optimal 30-80% capacity range (36% utilization)"
+  },
+  {
+    "timestamp": "2026-08-11T04:43:31.416Z",
+    "decision": "MAINTAIN",
+    "currentInstances": 4,
+    "recommendedInstances": 4,
+    "predictedLoad": 187,
+    "capacityPercentage": 47,
+    "reason": "Predicted workload (187 units) is within optimal 30-80% capacity range (47% utilization)"
+  },
+  {
+    "timestamp": "2026-08-11T04:43:01.043Z",
+    "decision": "MAINTAIN",
+    "currentInstances": 4,
+    "recommendedInstances": 4,
+    "predictedLoad": 214,
+    "capacityPercentage": 54,
+    "reason": "Predicted workload (214 units) is within optimal 30-80% capacity range (54% utilization)"
+  },
+  {
+    "timestamp": "2026-08-11T04:41:39.721Z",
+    "decision": "MAINTAIN",
+    "currentInstances": 4,
+    "recommendedInstances": 4,
+    "predictedLoad": 320,
+    "capacityPercentage": 80,
+    "reason": "Predicted workload (320 units) is within optimal 30-80% capacity range (80% utilization)"
+  },
+  {
+    "timestamp": "2026-08-11T04:38:53.201Z",
+    "decision": "MAINTAIN",
+    "currentInstances": 4,
+    "recommendedInstances": 4,
+    "predictedLoad": 163,
+    "capacityPercentage": 41,
+    "reason": "Predicted workload (163 units) is within optimal 30-80% capacity range (41% utilization)"
+  }
+]

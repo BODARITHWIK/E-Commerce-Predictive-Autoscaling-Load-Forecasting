@@ -1,0 +1,16 @@
+{
+  "name": "ecommerce-platform-backend",
+  "version": "1.0.0",
+  "description": "E-Commerce Platform Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1106.0",
+    "@aws-sdk/lib-dynamodb": "^3.1106.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

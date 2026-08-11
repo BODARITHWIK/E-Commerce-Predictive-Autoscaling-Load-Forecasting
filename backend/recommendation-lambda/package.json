@@ -1,0 +1,11 @@
+{
+  "name": "recommendation-lambda",
+  "version": "1.0.0",
+  "description": "AWS Lambda function for Recommendation microservice",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 0"
+  },
+  "dependencies": {}
+}

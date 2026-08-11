@@ -1,0 +1,647 @@
+/* Sticky Myntra Header Navigation */
+.myntra-navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eaeaec;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.myntra-nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.6rem 1.5rem 0.8rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.myntra-nav-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 50px;
+  gap: 1.5rem;
+}
+
+.myntra-nav-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Brand Logo */
+.myntra-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.myntra-logo-icon {
+  width: 38px;
+  height: 38px;
+}
+
+.myntra-brand-text {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #ff3f6c;
+  display: inline-block;
+}
+
+/* Navigation Categories */
+.myntra-nav-categories {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.nav-cat-item {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.cat-link {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #282c3f;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: color 0.2s ease;
+}
+
+.cat-link:hover {
+  color: #ff3f6c;
+}
+
+.cat-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: #ff3f6c;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.nav-cat-item:hover .cat-link::after {
+  transform: scaleX(1);
+}
+
+.studio-link {
+  position: relative;
+}
+
+.new-badge {
+  background-color: #ff3f6c;
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  position: absolute;
+  top: 18px;
+  right: -28px;
+}
+
+/* Mega Dropdown Menu */
+.mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  border-top: 1px solid #eaeaec;
+  padding: 1.5rem;
+  display: none;
+  gap: 2rem;
+  z-index: 1001;
+  min-width: 480px;
+  border-radius: 0 0 8px 8px;
+}
+
+.nav-cat-item:hover .mega-menu {
+  display: flex;
+}
+
+.mega-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.mega-heading {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #ff3f6c;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+
+.mega-col a {
+  font-size: 0.82rem;
+  color: #282c3f;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.mega-col a:hover {
+  color: #ff3f6c;
+  font-weight: 700;
+}
+
+/* Central Search Input - Full Length Space */
+.myntra-search-form {
+  flex: 1;
+  width: 100%;
+  min-width: 200px;
+}
+
+.search-input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #696e79;
+}
+
+.search-input {
+  width: 100%;
+  background-color: #f5f5f6;
+  border: 1px solid #eaeaec;
+  border-radius: 4px;
+  padding: 0.65rem 0.8rem 0.65rem 2.6rem;
+  font-size: 0.85rem;
+  color: #282c3f;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: #696e79;
+}
+
+.search-input:focus {
+  background-color: #ffffff;
+  border-color: #282c3f;
+  box-shadow: 0 0 0 1px #282c3f;
+}
+
+/* Right Actions */
+.myntra-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.nav-action-item {
+  position: relative;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  background: none;
+  border: none;
+  text-decoration: none;
+  color: #282c3f;
+  cursor: pointer;
+  padding: 0.2rem;
+  position: relative;
+}
+
+.action-icon {
+  width: 20px;
+  height: 20px;
+  color: #282c3f;
+  transition: color 0.2s ease;
+}
+
+.action-btn:hover .action-icon,
+.action-btn:hover .action-label {
+  color: #ff3f6c;
+}
+
+.action-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #282c3f;
+}
+
+.action-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: #282c3f;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-badge.pink-badge {
+  background-color: #ff3f6c;
+}
+
+/* Profile Dropdown Menu */
+.profile-wrapper:hover .profile-dropdown-menu {
+  display: block;
+}
+
+.profile-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: -20px;
+  width: 260px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid #eaeaec;
+  padding: 1.25rem;
+  border-radius: 4px;
+  display: none;
+  z-index: 1002;
+}
+
+.profile-greeting {
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid #eaeaec;
+  margin-bottom: 0.8rem;
+}
+
+.greeting-bold {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #282c3f;
+}
+
+.greeting-sub {
+  font-size: 0.78rem;
+  color: #696e79;
+  margin-top: 0.15rem;
+}
+
+.profile-login-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: #ff3f6c;
+  color: #ffffff;
+  padding: 0.55rem 0;
+  border-radius: 4px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  text-decoration: none;
+  margin-bottom: 0.8rem;
+}
+
+.profile-links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.profile-links-list a {
+  font-size: 0.82rem;
+  color: #282c3f;
+  text-decoration: none;
+  padding: 0.2rem 0;
+  transition: color 0.15s ease;
+}
+
+.profile-links-list a:hover {
+  color: #ff3f6c;
+  font-weight: 700;
+}
+
+.profile-logout-btn {
+  width: 100%;
+  background: none;
+  border: 1px solid #eaeaec;
+  color: #282c3f;
+  padding: 0.4rem 0;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 0.8rem;
+  cursor: pointer;
+}
+
+.profile-logout-btn:hover {
+  border-color: #ff3f6c;
+  color: #ff3f6c;
+}
+
+/* Notification Dropdown Menu */
+.notif-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 280px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid #eaeaec;
+  border-radius: 4px;
+  padding: 1rem;
+  z-index: 1002;
+}
+
+.notif-dropdown-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #eaeaec;
+}
+
+.notif-clear-btn {
+  background: none;
+  border: none;
+  color: #ff3f6c;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.notif-item-row {
+  display: block;
+  text-decoration: none;
+  color: #282c3f;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed #eaeaec;
+}
+
+.notif-item-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.notif-item-msg {
+  font-size: 0.75rem;
+  color: #696e79;
+}
+
+.notif-empty-state {
+  font-size: 0.8rem;
+  color: #696e79;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+/* ==================== DARK THEME SUPPORT ==================== */
+[data-theme="dark"] .myntra-navbar {
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #333333;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .cat-link {
+  color: #f5f5f6;
+}
+
+[data-theme="dark"] .search-input {
+  background-color: #2a2a2a;
+  border-color: #444444;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .search-input::placeholder {
+  color: #a9abb3;
+}
+
+[data-theme="dark"] .search-icon {
+  color: #a9abb3;
+}
+
+[data-theme="dark"] .action-btn {
+  color: #f5f5f6;
+}
+
+[data-theme="dark"] .action-icon {
+  color: #f5f5f6;
+}
+
+[data-theme="dark"] .action-label {
+  color: #f5f5f6;
+}
+
+[data-theme="dark"] .mega-menu {
+  background: #1e1e1e;
+  border-top-color: #333333;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .mega-col a {
+  color: #e0e0e0;
+}
+
+[data-theme="dark"] .profile-dropdown-menu,
+[data-theme="dark"] .notif-dropdown-menu {
+  background: #1e1e1e;
+  border-color: #333333;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Live Search Engine Autocomplete Dropdown */
+.search-clear-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  color: #94969f;
+  cursor: pointer;
+  padding: 2px 6px;
+  transition: color 0.15s ease;
+}
+
+.search-clear-btn:hover {
+  color: #ff3f6c;
+}
+
+.myntra-nav-bottom-row {
+  position: relative;
+}
+
+.live-search-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 6px;
+  background: #ffffff;
+  border: 1px solid #eaeaec;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  z-index: 1100;
+  overflow: hidden;
+}
+
+.live-search-header {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94969f;
+  padding: 0.6rem 1rem;
+  background-color: #f9f9fb;
+  border-bottom: 1px solid #f0f0f2;
+}
+
+.live-search-results {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.live-search-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid #f5f5f6;
+}
+
+.live-search-item:last-child {
+  border-bottom: none;
+}
+
+.live-search-item:hover {
+  background-color: #fff5f7;
+}
+
+.live-search-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.live-search-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.live-search-brand {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ff3f6c;
+  text-transform: uppercase;
+}
+
+.live-search-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #282c3f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 600px;
+}
+
+.live-search-price {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #282c3f;
+}
+
+.live-search-disc {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ff905a;
+  margin-left: 0.4rem;
+}
+
+.live-search-item:hover,
+.live-search-item.active-highlight {
+  background-color: #fff0f4;
+  border-left: 3px solid #ff3f6c;
+}
+
+.live-search-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[data-theme="dark"] .live-search-dropdown {
+  background: #1e1e1e;
+  border-color: #333333;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .live-search-header {
+  background-color: #282828;
+  border-bottom-color: #333333;
+  color: #a0a0a0;
+}
+
+[data-theme="dark"] .live-search-item {
+  border-bottom-color: #2a2a2a;
+}
+
+[data-theme="dark"] .live-search-item:hover {
+  background-color: #2c2226;
+}
+
+[data-theme="dark"] .live-search-title,
+[data-theme="dark"] .live-search-price {
+  color: #f5f5f6;
+}
+
+[data-theme="dark"] .live-search-footer {
+  background-color: #252525;
+  border-top-color: #333333;
+}
+
+[data-theme="dark"] .greeting-bold {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .greeting-sub {
+  color: #a9abb3;
+}
+
+[data-theme="dark"] .profile-links-list a,
+[data-theme="dark"] .notif-item-row {
+  color: #e0e0e0;
+}

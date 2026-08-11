@@ -1,0 +1,44 @@
+[
+  {
+    "interactionId": "int-1786342808914-402",
+    "userId": "default-user",
+    "productId": "prod-1",
+    "type": "VIEW",
+    "timestamp": "2026-08-10T06:20:08.914Z"
+  },
+  {
+    "interactionId": "int-1786343191901-436",
+    "userId": "default-user",
+    "productId": "prod-1",
+    "type": "VIEW",
+    "timestamp": "2026-08-10T06:26:31.901Z"
+  },
+  {
+    "interactionId": "int-1786343904640-801",
+    "userId": "default-user",
+    "productId": "prod-1",
+    "type": "VIEW",
+    "timestamp": "2026-08-10T06:38:24.640Z"
+  },
+  {
+    "interactionId": "int-1786344127506-739",
+    "userId": "default-user",
+    "productId": "prod-1",
+    "type": "VIEW",
+    "timestamp": "2026-08-10T06:42:07.506Z"
+  },
+  {
+    "interactionId": "int-1786344584540-72",
+    "userId": "default-user",
+    "productId": "prod-1",
+    "type": "VIEW",
+    "timestamp": "2026-08-10T06:49:44.540Z"
+  },
+  {
+    "interactionId": "int-1786344705573-532",
+    "userId": "default-user",
+    "productId": "prod-1",
+    "type": "VIEW",
+    "timestamp": "2026-08-10T06:51:45.574Z"
+  }
+]
