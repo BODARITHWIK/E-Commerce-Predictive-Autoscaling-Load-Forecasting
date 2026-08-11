@@ -6,7 +6,7 @@
   color: #1e293b;
 }
 
-/* Header Card */
+/* Multi-Status Header */
 .db-header-card {
   background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
   border-radius: 20px;
@@ -38,7 +38,22 @@
 .db-last-updated-text {
   color: #94a3b8;
   font-size: 0.95rem;
-  margin: 0;
+  margin: 0 0 0.75rem 0;
+}
+
+.db-multi-status-row {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  font-size: 0.775rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.3rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e2e8f0;
 }
 
 .db-live-indicator {
@@ -436,10 +451,36 @@
   color: #c2410c;
 }
 
-/* Global Search */
+.db-btn-edit-prod {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.db-btn-edit-prod:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+}
+
+/* Search & Date Range Row */
+.search-filter-controls-row {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+}
+
 .db-global-search-input {
   position: relative;
-  width: 100%;
+  flex: 1;
+  min-width: 300px;
 }
 
 .db-global-search-input input {
@@ -451,9 +492,38 @@
   outline: none;
 }
 
-.db-global-search-input input:focus {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+.date-range-picker-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.date-field {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.date-field input {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-weight: 600;
+}
+
+.clear-range-btn {
+  background: #ef4444;
+  color: #ffffff;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
 .clear-global-btn {
@@ -577,15 +647,6 @@
   font-size: 1.25rem;
 }
 
-.date-badge {
-  background: #f1f5f9;
-  color: #64748b;
-  font-size: 0.775rem;
-  font-weight: 700;
-  padding: 0.2rem 0.6rem;
-  border-radius: 6px;
-}
-
 .db-day-metrics-pills {
   display: flex;
   align-items: center;
@@ -604,14 +665,8 @@
   border: 1px solid #e2e8f0;
 }
 
-.metric-pill .pill-label {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  color: #64748b;
-}
-
 .metric-pill .pill-val {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 800;
   color: #0f172a;
 }
@@ -684,15 +739,6 @@
   color: #334155;
 }
 
-.tag-date {
-  background: #e0e7ff;
-  color: #3730a3;
-  font-size: 0.725rem;
-  font-weight: 700;
-  padding: 0.15rem 0.5rem;
-  border-radius: 4px;
-}
-
 .badge-status {
   font-size: 0.75rem;
   font-weight: 700;
@@ -753,6 +799,11 @@
   color: #ffffff;
 }
 
+.btn-range {
+  background: #f59e0b;
+  color: #ffffff;
+}
+
 .btn-all {
   background: #4f46e5;
   color: #ffffff;
@@ -789,4 +840,86 @@
   border-radius: 12px;
   font-weight: 600;
   margin-bottom: 1.5rem;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2rem;
+  max-width: 450px;
+  width: 90%;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  color: #0f172a;
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.form-group input {
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: #475569;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #4f46e5;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
 }

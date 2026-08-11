@@ -1194,13 +1194,17 @@ class DatabaseAdapter extends EventEmitter {
       orders: 0, revenue: 0
     }
 
+    const ordersDiff = todayGroup.orders - yesterdayGroup.orders
     const ordersChange = yesterdayGroup.orders > 0
       ? Number((((todayGroup.orders - yesterdayGroup.orders) / yesterdayGroup.orders) * 100).toFixed(1))
       : (todayGroup.orders > 0 ? 100 : 0)
+    const ordersIndicator = ordersDiff > 0 ? '↑ Increased' : ordersDiff < 0 ? '↓ Decreased' : '→ No change'
 
+    const revenueDiff = todayGroup.revenue - yesterdayGroup.revenue
     const revenueChange = yesterdayGroup.revenue > 0
       ? Number((((todayGroup.revenue - yesterdayGroup.revenue) / yesterdayGroup.revenue) * 100).toFixed(1))
       : (todayGroup.revenue > 0 ? 100 : 0)
+    const revenueIndicator = revenueDiff > 0 ? '↑ Increased' : revenueDiff < 0 ? '↓ Decreased' : '→ No change'
 
     const sevenDaysAgo = new Date()
     sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
@@ -1244,6 +1248,8 @@ class DatabaseAdapter extends EventEmitter {
       .map(p => ({
         productId: p.productId,
         productName: p.productName,
+        category: p.category,
+        price: p.price,
         stock: p.stock,
         status: p.stock === 0 ? 'OUT_OF_STOCK' : 'LOW_STOCK'
       }))
@@ -1257,11 +1263,30 @@ class DatabaseAdapter extends EventEmitter {
         productUpdates: todayGroup.productsUpdated,
         cartActivity: todayGroup.cartActivity,
         wishlistActivity: todayGroup.wishlistActivity,
-        interactions: todayGroup.interactions
+        interactions: todayGroup.interactions,
+        lowStock: lowStockProducts.length
       },
       yesterday: {
         orders: yesterdayGroup.orders,
         revenue: yesterdayGroup.revenue
+      },
+      comparison: {
+        orders: {
+          today: todayGroup.orders,
+          yesterday: yesterdayGroup.orders,
+          diff: ordersDiff,
+          percent: ordersChange,
+          indicator: ordersIndicator,
+          formatted: `${ordersDiff >= 0 ? '+' : ''}${ordersDiff} (${ordersChange >= 0 ? '+' : ''}${ordersChange}%)`
+        },
+        revenue: {
+          today: todayGroup.revenue,
+          yesterday: yesterdayGroup.revenue,
+          diff: revenueDiff,
+          percent: revenueChange,
+          indicator: revenueIndicator,
+          formatted: `${revenueDiff >= 0 ? '+₹' : '-₹'}${Math.abs(revenueDiff)} (${revenueChange >= 0 ? '+' : ''}${revenueChange}%)`
+        }
       },
       change: {
         ordersPercent: ordersChange,
@@ -1269,6 +1294,7 @@ class DatabaseAdapter extends EventEmitter {
       },
       revenueSummary: {
         today: todayGroup.revenue,
+        yesterday: yesterdayGroup.revenue,
         weekly: weeklyRevenue,
         monthly: monthlyRevenue,
         total: totalRevenue
@@ -1276,7 +1302,35 @@ class DatabaseAdapter extends EventEmitter {
       orderStatus: orderStatusMap,
       lowStockProducts,
       lowStockThreshold: Number(lowStockThreshold),
+      serverStatus: {
+        backend: 'ONLINE',
+        database: 'CONNECTED',
+        sse: 'CONNECTED'
+      },
       lastUpdated: this.lastUpdated || new Date().toISOString()
+    }
+  }
+
+  // --- DATE RANGE SUMMARY ---
+  async getDateRangeSummary(fromDateStr, toDateStr) {
+    const days = await this.getDailyDatabaseSummary()
+    if (!fromDateStr || !toDateStr) return { success: true, count: days.length, days }
+
+    const fromDate = new Date(fromDateStr)
+    const toDate = new Date(toDateStr)
+    toDate.setHours(23, 59, 59, 999)
+
+    const filtered = days.filter(d => {
+      const dayDate = new Date(d.date)
+      return dayDate >= fromDate && dayDate <= toDate
+    })
+
+    return {
+      success: true,
+      fromDate: fromDateStr,
+      toDate: toDateStr,
+      count: filtered.length,
+      days: filtered
     }
   }
 

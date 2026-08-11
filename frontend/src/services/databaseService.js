@@ -13,6 +13,10 @@ export const databaseService = {
   getDashboard: (threshold = 5) => request('/admin/database/dashboard?threshold=' + threshold),
   getAnalyticsSeries: (days = 7) => request('/admin/database/analytics?days=' + days),
   searchDatabase: (q) => request('/admin/database/search?q=' + encodeURIComponent(q)),
+  getRevenue: () => request('/admin/database/revenue'),
+  getOrderStatus: () => request('/admin/database/order-status'),
+  getLowStock: (threshold = 5) => request('/admin/database/low-stock?threshold=' + threshold),
+  getDateRange: (fromDate, toDate) => request(`/admin/database/date-range?fromDate=${fromDate}&toDate=${toDate}`),
   getBackups: () => request('/admin/database/backups'),
   triggerBackup: () => request('/admin/database/backup/trigger', { method: 'POST' })
 }

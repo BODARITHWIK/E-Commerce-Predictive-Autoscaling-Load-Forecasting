@@ -1,525 +1,5 @@
 [
   {
-    "timestamp": "2026-08-11T05:25:57.097Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:02.104Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.3,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:07.115Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:12.130Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.3,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:17.139Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:22.147Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.3,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:27.148Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:32.170Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.3,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:37.181Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:42.184Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.3,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:47.189Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:26:52.206Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.3,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:35:01.314Z",
-    "requestCount": 57,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.7,
-    "instanceCount": 4,
-    "loadUnits": 570
-  },
-  {
-    "timestamp": "2026-08-11T05:35:06.334Z",
-    "requestCount": 75,
-    "requestsPerSecond": 1.8,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 3.6,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 847
-  },
-  {
-    "timestamp": "2026-08-11T05:35:11.356Z",
-    "requestCount": 75,
-    "requestsPerSecond": 1.8,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 3.6,
-    "memoryUsageMB": 14.3,
-    "instanceCount": 4,
-    "loadUnits": 847
-  },
-  {
-    "timestamp": "2026-08-11T05:35:16.404Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.7,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:35:21.416Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.2,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:35:26.433Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:35:31.442Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 15,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:35:36.446Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:35:41.446Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:35:46.455Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:35:51.463Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:35:56.474Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:01.480Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:06.493Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:11.502Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:16.514Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:21.526Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:26.540Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:31.551Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:36.556Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:41.568Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:46.578Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:51.590Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:36:56.595Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:01.605Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:06.614Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:11.620Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.8,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:16.627Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:21.627Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.9,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:26.638Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:31.652Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.9,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:36.665Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:41.675Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.9,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:46.682Z",
-    "requestCount": 75,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 3,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 750
-  },
-  {
-    "timestamp": "2026-08-11T05:37:51.689Z",
-    "requestCount": 84,
-    "requestsPerSecond": 0.9,
-    "responseTimeMs": 2,
-    "cpuUsagePercent": 1.8,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 889
-  },
-  {
-    "timestamp": "2026-08-11T05:37:56.693Z",
-    "requestCount": 84,
-    "requestsPerSecond": 0.9,
-    "responseTimeMs": 2,
-    "cpuUsagePercent": 1.8,
-    "memoryUsageMB": 15,
-    "instanceCount": 4,
-    "loadUnits": 889
-  },
-  {
-    "timestamp": "2026-08-11T05:38:01.707Z",
-    "requestCount": 84,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 2,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.5,
-    "instanceCount": 4,
-    "loadUnits": 840
-  },
-  {
-    "timestamp": "2026-08-11T05:38:06.709Z",
-    "requestCount": 84,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 2,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.9,
-    "instanceCount": 4,
-    "loadUnits": 840
-  },
-  {
-    "timestamp": "2026-08-11T05:42:36.224Z",
-    "requestCount": 84,
-    "requestsPerSecond": 0,
-    "responseTimeMs": 2,
-    "cpuUsagePercent": 0,
-    "memoryUsageMB": 14.6,
-    "instanceCount": 4,
-    "loadUnits": 840
-  },
-  {
-    "timestamp": "2026-08-11T05:42:41.233Z",
-    "requestCount": 103,
-    "requestsPerSecond": 1.9,
-    "responseTimeMs": 1,
-    "cpuUsagePercent": 3.8,
-    "memoryUsageMB": 14.4,
-    "instanceCount": 4,
-    "loadUnits": 1133
-  },
-  {
     "timestamp": "2026-08-11T05:42:46.241Z",
     "requestCount": 103,
     "requestsPerSecond": 1.9,
@@ -4998,5 +4478,525 @@
     "memoryUsageMB": 17.2,
     "instanceCount": 4,
     "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:20:48.498Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:20:53.507Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.2,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:20:58.515Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:03.528Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.2,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:08.529Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:13.530Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:18.540Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:23.549Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.2,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:28.563Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:33.576Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:38.588Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:43.595Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:48.604Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:53.611Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.2,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:21:58.611Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:03.619Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:08.628Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:13.631Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:18.632Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:23.632Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.2,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:28.638Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:33.648Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:38.652Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:43.660Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:48.660Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:53.673Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:22:58.680Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:23:03.692Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:23:08.703Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:23:13.707Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:23:18.710Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:23:23.716Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:23:28.722Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 16.9,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:23:33.726Z",
+    "requestCount": 678,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 3,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.3,
+    "instanceCount": 4,
+    "loadUnits": 6780
+  },
+  {
+    "timestamp": "2026-08-11T06:23:38.736Z",
+    "requestCount": 682,
+    "requestsPerSecond": 0.4,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0.8,
+    "memoryUsageMB": 16.7,
+    "instanceCount": 4,
+    "loadUnits": 6842
+  },
+  {
+    "timestamp": "2026-08-11T06:23:43.749Z",
+    "requestCount": 682,
+    "requestsPerSecond": 0.4,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0.8,
+    "memoryUsageMB": 17,
+    "instanceCount": 4,
+    "loadUnits": 6842
+  },
+  {
+    "timestamp": "2026-08-11T06:23:48.752Z",
+    "requestCount": 682,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.5,
+    "instanceCount": 4,
+    "loadUnits": 6820
+  },
+  {
+    "timestamp": "2026-08-11T06:23:53.767Z",
+    "requestCount": 690,
+    "requestsPerSecond": 0.8,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 1.6,
+    "memoryUsageMB": 17.1,
+    "instanceCount": 4,
+    "loadUnits": 6943
+  },
+  {
+    "timestamp": "2026-08-11T06:23:58.776Z",
+    "requestCount": 690,
+    "requestsPerSecond": 0.8,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 1.6,
+    "memoryUsageMB": 17.4,
+    "instanceCount": 4,
+    "loadUnits": 6943
+  },
+  {
+    "timestamp": "2026-08-11T06:24:03.785Z",
+    "requestCount": 690,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.1,
+    "instanceCount": 4,
+    "loadUnits": 6900
+  },
+  {
+    "timestamp": "2026-08-11T06:24:08.784Z",
+    "requestCount": 690,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.5,
+    "instanceCount": 4,
+    "loadUnits": 6900
+  },
+  {
+    "timestamp": "2026-08-11T06:24:13.791Z",
+    "requestCount": 690,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 17.1,
+    "instanceCount": 4,
+    "loadUnits": 6900
+  },
+  {
+    "timestamp": "2026-08-11T06:24:26.112Z",
+    "requestCount": 6,
+    "requestsPerSecond": 0.6,
+    "responseTimeMs": 6,
+    "cpuUsagePercent": 1.2,
+    "memoryUsageMB": 12.9,
+    "instanceCount": 4,
+    "loadUnits": 92
+  },
+  {
+    "timestamp": "2026-08-11T06:24:31.115Z",
+    "requestCount": 6,
+    "requestsPerSecond": 0.6,
+    "responseTimeMs": 6,
+    "cpuUsagePercent": 1.2,
+    "memoryUsageMB": 12.1,
+    "instanceCount": 4,
+    "loadUnits": 92
+  },
+  {
+    "timestamp": "2026-08-11T06:24:36.123Z",
+    "requestCount": 6,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 6,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 12.5,
+    "instanceCount": 4,
+    "loadUnits": 60
+  },
+  {
+    "timestamp": "2026-08-11T06:24:41.127Z",
+    "requestCount": 75,
+    "requestsPerSecond": 6.9,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 13.8,
+    "memoryUsageMB": 13.3,
+    "instanceCount": 70,
+    "loadUnits": 1123
+  },
+  {
+    "timestamp": "2026-08-11T06:24:46.137Z",
+    "requestCount": 75,
+    "requestsPerSecond": 6.9,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 13.8,
+    "memoryUsageMB": 13.7,
+    "instanceCount": 70,
+    "loadUnits": 1123
+  },
+  {
+    "timestamp": "2026-08-11T06:24:51.150Z",
+    "requestCount": 76,
+    "requestsPerSecond": 0.1,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0.2,
+    "memoryUsageMB": 14.1,
+    "instanceCount": 70,
+    "loadUnits": 765
+  },
+  {
+    "timestamp": "2026-08-11T06:24:56.154Z",
+    "requestCount": 76,
+    "requestsPerSecond": 0.1,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0.2,
+    "memoryUsageMB": 13.7,
+    "instanceCount": 70,
+    "loadUnits": 765
+  },
+  {
+    "timestamp": "2026-08-11T06:25:01.168Z",
+    "requestCount": 76,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 14,
+    "instanceCount": 70,
+    "loadUnits": 760
+  },
+  {
+    "timestamp": "2026-08-11T06:25:06.180Z",
+    "requestCount": 76,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 13.7,
+    "instanceCount": 70,
+    "loadUnits": 760
+  },
+  {
+    "timestamp": "2026-08-11T06:25:11.183Z",
+    "requestCount": 76,
+    "requestsPerSecond": 0,
+    "responseTimeMs": 2,
+    "cpuUsagePercent": 0,
+    "memoryUsageMB": 14,
+    "instanceCount": 70,
+    "loadUnits": 760
   }
 ]

@@ -367,6 +367,48 @@ app.get('/api/admin/database/search', async (req, res) => {
   }
 })
 
+app.get('/api/admin/database/revenue', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const overview = await db.getDashboardOverview()
+    res.json({ success: true, revenue: overview.revenueSummary })
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
+app.get('/api/admin/database/order-status', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const overview = await db.getDashboardOverview()
+    res.json({ success: true, orderStatus: overview.orderStatus })
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
+app.get('/api/admin/database/low-stock', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const threshold = req.query.threshold || 5
+    const overview = await db.getDashboardOverview(threshold)
+    res.json({ success: true, threshold: Number(threshold), lowStockProducts: overview.lowStockProducts })
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
+app.get('/api/admin/database/date-range', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const { fromDate, toDate } = req.query
+    const result = await db.getDateRangeSummary(fromDate, toDate)
+    res.json(result)
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
 app.get('/api/admin/database/backups', async (req, res) => {
   if (!(await checkAdmin(req, res))) return
   try {
