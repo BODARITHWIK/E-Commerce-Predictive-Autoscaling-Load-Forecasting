@@ -243,6 +243,7 @@ class DatabaseAdapter extends EventEmitter {
     this.interactions = []
     this.metrics = []
     this.scaling = []
+    this.lastUpdated = new Date().toISOString()
     this._loadLocalState()
   }
 
@@ -287,10 +288,12 @@ class DatabaseAdapter extends EventEmitter {
     this.interactions = this.readJson('interactions.json', [])
     this.metrics = this.readJson('metrics.json', [])
     this.scaling = this.readJson('scaling.json', [])
+    this.lastUpdated = new Date().toISOString()
+    this.runDailyBackup()
   }
 
   _persistLocalState(key) {
-    if (IS_PRODUCTION) return
+    this.lastUpdated = new Date().toISOString()
 
     if (!key || key === 'users') this.writeJson('users.json', this.users)
     if (!key || key === 'products') this.writeJson('products.json', this.products)
@@ -301,6 +304,9 @@ class DatabaseAdapter extends EventEmitter {
     if (!key || key === 'interactions') this.writeJson('interactions.json', this.interactions)
     if (!key || key === 'metrics') this.writeJson('metrics.json', this.metrics)
     if (!key || key === 'scaling') this.writeJson('scaling.json', this.scaling)
+
+    this.runDailyBackup()
+    this.emit('event', 'DATABASE_UPDATED', { lastUpdated: this.lastUpdated })
   }
 
   async getMetricsTable() {
@@ -321,6 +327,35 @@ class DatabaseAdapter extends EventEmitter {
     this.writeJson('metrics.json', this.metrics)
     this.emit('event', 'METRICS_UPDATED', metric)
     return metric
+  }
+
+  savePaymentTransaction(tx) {
+    this.payments = this.readJson('payments.json', this.payments || [])
+    const existingIdx = this.payments.findIndex(p => p.transactionId === tx.transactionId || p.intentId === tx.intentId)
+    if (existingIdx >= 0) {
+      this.payments[existingIdx] = { ...this.payments[existingIdx], ...tx, updatedAt: new Date().toISOString() }
+    } else {
+      this.payments.push({
+        transactionId: tx.transactionId || `TXN-${Date.now()}`,
+        intentId: tx.intentId || `INTENT-${Date.now()}`,
+        orderId: tx.orderId || 'ORD-UNKNOWN',
+        userId: tx.userId || 'usr-guest',
+        amount: tx.amount || 0,
+        currency: tx.currency || 'INR',
+        paymentMethod: tx.method || tx.paymentMethod || 'UPI',
+        status: tx.status || 'SUCCESS',
+        verified: tx.verified !== undefined ? tx.verified : true,
+        createdAt: tx.createdAt || new Date().toISOString()
+      })
+    }
+    this._persistLocalState('payments')
+    this.emit('event', 'PAYMENT_UPDATED', tx)
+    return tx
+  }
+
+  getPaymentTransaction(targetId) {
+    this.payments = this.readJson('payments.json', this.payments || [])
+    return this.payments.find(p => p.transactionId === targetId || p.intentId === targetId || p.orderId === targetId)
   }
 
   saveScalingDecision(decision) {
@@ -1140,6 +1175,273 @@ class DatabaseAdapter extends EventEmitter {
       totalCustomers,
       recentOrders: orders.slice(0, 5),
       popularProducts: await this.getTrendingRecommendations(4)
+    }
+  }
+
+  // --- DASHBOARD OVERVIEW & TODAY VS YESTERDAY ---
+  async getDashboardOverview(lowStockThreshold = 5) {
+    const todayStr = new Date().toISOString().split('T')[0]
+    const yesterdayDate = new Date()
+    yesterdayDate.setDate(yesterdayDate.getDate() - 1)
+    const yesterdayStr = yesterdayDate.toISOString().split('T')[0]
+
+    const days = await this.getDailyDatabaseSummary()
+    const todayGroup = days.find(d => d.date === todayStr) || {
+      orders: 0, revenue: 0, users: 0, payments: 0, productsUpdated: 0,
+      cartActivity: 0, wishlistActivity: 0, interactions: 0
+    }
+    const yesterdayGroup = days.find(d => d.date === yesterdayStr) || {
+      orders: 0, revenue: 0
+    }
+
+    const ordersChange = yesterdayGroup.orders > 0
+      ? Number((((todayGroup.orders - yesterdayGroup.orders) / yesterdayGroup.orders) * 100).toFixed(1))
+      : (todayGroup.orders > 0 ? 100 : 0)
+
+    const revenueChange = yesterdayGroup.revenue > 0
+      ? Number((((todayGroup.revenue - yesterdayGroup.revenue) / yesterdayGroup.revenue) * 100).toFixed(1))
+      : (todayGroup.revenue > 0 ? 100 : 0)
+
+    const sevenDaysAgo = new Date()
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
+
+    const thirtyDaysAgo = new Date()
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+
+    let weeklyRevenue = 0
+    let monthlyRevenue = 0
+    let totalRevenue = 0
+
+    days.forEach(d => {
+      const dDate = new Date(d.date)
+      totalRevenue += d.revenue || 0
+      if (dDate >= sevenDaysAgo) weeklyRevenue += d.revenue || 0
+      if (dDate >= thirtyDaysAgo) monthlyRevenue += d.revenue || 0
+    })
+
+    const orders = await this.getOrdersTable()
+    const orderStatusMap = {
+      PLACED: 0,
+      PROCESSING: 0,
+      SHIPPED: 0,
+      'OUT FOR DELIVERY': 0,
+      DELIVERED: 0,
+      CANCELLED: 0
+    }
+
+    orders.forEach(o => {
+      const st = (o.orderStatus || 'PLACED').toUpperCase()
+      if (orderStatusMap[st] !== undefined) {
+        orderStatusMap[st]++
+      } else {
+        orderStatusMap[st] = 1
+      }
+    })
+
+    const products = await this.getProductsTable()
+    const lowStockProducts = products
+      .filter(p => Number(p.stock) <= Number(lowStockThreshold))
+      .map(p => ({
+        productId: p.productId,
+        productName: p.productName,
+        stock: p.stock,
+        status: p.stock === 0 ? 'OUT_OF_STOCK' : 'LOW_STOCK'
+      }))
+
+    return {
+      today: {
+        orders: todayGroup.orders,
+        revenue: todayGroup.revenue,
+        users: todayGroup.users,
+        payments: todayGroup.payments,
+        productUpdates: todayGroup.productsUpdated,
+        cartActivity: todayGroup.cartActivity,
+        wishlistActivity: todayGroup.wishlistActivity,
+        interactions: todayGroup.interactions
+      },
+      yesterday: {
+        orders: yesterdayGroup.orders,
+        revenue: yesterdayGroup.revenue
+      },
+      change: {
+        ordersPercent: ordersChange,
+        revenuePercent: revenueChange
+      },
+      revenueSummary: {
+        today: todayGroup.revenue,
+        weekly: weeklyRevenue,
+        monthly: monthlyRevenue,
+        total: totalRevenue
+      },
+      orderStatus: orderStatusMap,
+      lowStockProducts,
+      lowStockThreshold: Number(lowStockThreshold),
+      lastUpdated: this.lastUpdated || new Date().toISOString()
+    }
+  }
+
+  // --- ANALYTICS SERIES (7-DAY / 30-DAY GRAPHS) ---
+  async getAnalyticsSeries(daysCount = 7) {
+    const dailySummary = await this.getDailyDatabaseSummary()
+    const resultSeries = []
+
+    const numDays = Number(daysCount) || 7
+    const today = new Date()
+
+    for (let i = numDays - 1; i >= 0; i--) {
+      const targetDate = new Date(today)
+      targetDate.setDate(targetDate.getDate() - i)
+      const dateKey = targetDate.toISOString().split('T')[0]
+
+      const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+      const formattedLabel = `${monthNames[targetDate.getMonth()]} ${String(targetDate.getDate()).padStart(2, '0')}`
+
+      const dayGroup = dailySummary.find(d => d.date === dateKey)
+      resultSeries.push({
+        date: dateKey,
+        label: formattedLabel,
+        orders: dayGroup ? dayGroup.orders : 0,
+        revenue: dayGroup ? dayGroup.revenue : 0
+      })
+    }
+
+    return resultSeries
+  }
+
+  // --- GLOBAL DATABASE SEARCH ---
+  async searchDatabase(query = '') {
+    if (!query || !query.trim()) {
+      return {
+        success: true,
+        query: '',
+        results: { users: [], products: [], orders: [], payments: [] }
+      }
+    }
+
+    const q = query.toLowerCase().trim()
+
+    const users = await this.getUsersTable()
+    const products = await this.getProductsTable()
+    const orders = await this.getOrdersTable()
+    const payments = await this.getPaymentsTable()
+
+    const matchedUsers = users.filter(u =>
+      (u.userId && u.userId.toLowerCase().includes(q)) ||
+      (u.name && u.name.toLowerCase().includes(q)) ||
+      (u.email && u.email.toLowerCase().includes(q)) ||
+      (u.phone && u.phone.toLowerCase().includes(q))
+    )
+
+    const matchedProducts = products.filter(p =>
+      (p.productId && p.productId.toLowerCase().includes(q)) ||
+      (p.productName && p.productName.toLowerCase().includes(q)) ||
+      (p.category && p.category.toLowerCase().includes(q))
+    )
+
+    const matchedOrders = orders.filter(o =>
+      (o.orderId && o.orderId.toLowerCase().includes(q)) ||
+      (o.userId && o.userId.toLowerCase().includes(q)) ||
+      (o.items && o.items.toLowerCase().includes(q)) ||
+      (o.orderStatus && o.orderStatus.toLowerCase().includes(q)) ||
+      (o.createdAt && o.createdAt.toLowerCase().includes(q))
+    )
+
+    const matchedPayments = payments.filter(p =>
+      (p.transactionId && p.transactionId.toLowerCase().includes(q)) ||
+      (p.orderId && p.orderId.toLowerCase().includes(q)) ||
+      (p.userId && p.userId.toLowerCase().includes(q)) ||
+      (p.paymentMethod && p.paymentMethod.toLowerCase().includes(q))
+    )
+
+    return {
+      success: true,
+      query,
+      results: {
+        users: matchedUsers,
+        products: matchedProducts,
+        orders: matchedOrders,
+        payments: matchedPayments
+      }
+    }
+  }
+
+  // --- AUTOMATIC 30-DAY BACKUP SYSTEM ---
+  runDailyBackup() {
+    try {
+      const backupsDir = path.join(LOCAL_DATA_DIR, 'backups')
+      if (!fs.existsSync(backupsDir)) {
+        fs.mkdirSync(backupsDir, { recursive: true })
+      }
+
+      const todayKey = new Date().toISOString().split('T')[0]
+      const todayBackupDir = path.join(backupsDir, todayKey)
+
+      if (!fs.existsSync(todayBackupDir)) {
+        fs.mkdirSync(todayBackupDir, { recursive: true })
+      }
+
+      const tablesToBackup = ['users.json', 'products.json', 'carts.json', 'wishlists.json', 'orders.json', 'payments.json', 'interactions.json']
+      tablesToBackup.forEach(filename => {
+        const srcPath = path.join(LOCAL_DATA_DIR, filename)
+        const destPath = path.join(todayBackupDir, filename)
+        if (fs.existsSync(srcPath)) {
+          fs.copyFileSync(srcPath, destPath)
+        }
+      })
+
+      // Prune backups older than 30 days
+      const existingBackups = fs.readdirSync(backupsDir).filter(f => {
+        try {
+          return fs.statSync(path.join(backupsDir, f)).isDirectory()
+        } catch {
+          return false
+        }
+      })
+
+      const thirtyDaysAgo = new Date()
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
+
+      existingBackups.forEach(folderName => {
+        try {
+          const folderDate = new Date(folderName)
+          if (!isNaN(folderDate.getTime()) && folderDate < thirtyDaysAgo) {
+            fs.rmSync(path.join(backupsDir, folderName), { recursive: true, force: true })
+          }
+        } catch {
+          // ignore error
+        }
+      })
+    } catch (err) {
+      console.error('Error during daily database backup:', err.message)
+    }
+  }
+
+  getBackupsInfo() {
+    try {
+      const backupsDir = path.join(LOCAL_DATA_DIR, 'backups')
+      if (!fs.existsSync(backupsDir)) {
+        return { success: true, count: 0, backups: [] }
+      }
+      const existingBackups = fs.readdirSync(backupsDir)
+        .filter(f => {
+          try {
+            return fs.statSync(path.join(backupsDir, f)).isDirectory()
+          } catch {
+            return false
+          }
+        })
+        .sort((a, b) => b.localeCompare(a))
+
+      return {
+        success: true,
+        count: existingBackups.length,
+        backups: existingBackups.map(folder => ({
+          date: folder,
+          path: `backend/data/backups/${folder}/`
+        }))
+      }
+    } catch (err) {
+      return { success: false, message: err.message }
     }
   }
 }

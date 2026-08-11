@@ -1,0 +1,304 @@
+[
+  {
+    "id": "prod-1",
+    "name": "Classic Cotton Oxford Shirt (Updated)",
+    "category": "Men",
+    "price": 1999,
+    "originalPrice": 2999,
+    "discount": 36,
+    "rating": 4.6,
+    "reviewsCount": 142,
+    "stock": 45,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "2XL"
+    ],
+    "colors": [
+      "White",
+      "Light Blue",
+      "Navy"
+    ],
+    "badge": "Bestseller",
+    "image": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80",
+    "description": "Crafted from 100% premium long-staple cotton, this Oxford shirt delivers timeless style and breathable comfort for formal and casual settings.",
+    "tags": [
+      "cotton",
+      "shirt",
+      "formal",
+      "men",
+      "oxford"
+    ]
+  },
+  {
+    "id": "prod-2",
+    "name": "Slim Fit Denim Jacket",
+    "category": "Men",
+    "price": 499,
+    "originalPrice": 4999,
+    "discount": 30,
+    "rating": 4.8,
+    "reviewsCount": 98,
+    "stock": 2,
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Washed Blue",
+      "Dark Indigo"
+    ],
+    "badge": "Trending",
+    "image": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=900&q=80",
+    "description": "Classic denim jacket featuring button-front closure, chest flap pockets, and durable contrast stitching.",
+    "tags": [
+      "denim",
+      "jacket",
+      "casual",
+      "outerwear",
+      "men"
+    ]
+  },
+  {
+    "id": "prod-3",
+    "name": "Floral Print Chiffon Maxi Dress",
+    "category": "Women",
+    "price": 999,
+    "originalPrice": 3999,
+    "discount": 30,
+    "rating": 4.7,
+    "reviewsCount": 210,
+    "stock": 35,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Pastel Rose",
+      "Sage Green"
+    ],
+    "badge": "Top Rated",
+    "image": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80",
+    "description": "Elegant flowy chiffon maxi dress featuring delicate floral prints, split v-neck line, and elastic waist tie.",
+    "tags": [
+      "dress",
+      "women",
+      "floral",
+      "summer",
+      "chiffon"
+    ]
+  },
+  {
+    "id": "prod-4",
+    "name": "Noise-Cancelling Wireless Headphones Pro",
+    "category": "Electronics",
+    "price": 1499,
+    "originalPrice": 14999,
+    "discount": 40,
+    "rating": 4.9,
+    "reviewsCount": 540,
+    "stock": 15,
+    "sizes": [
+      "Standard"
+    ],
+    "colors": [
+      "Matte Black",
+      "Silver Grey"
+    ],
+    "badge": "Featured",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+    "description": "Active noise cancellation with 40-hour battery life, spatial audio processing, and high-fidelity drivers.",
+    "tags": [
+      "electronics",
+      "headphones",
+      "wireless",
+      "audio",
+      "bluetooth"
+    ]
+  },
+  {
+    "id": "prod-5",
+    "name": "Smart 4K Ultra HD Smart TV 55\"",
+    "category": "Electronics",
+    "price": 1999,
+    "originalPrice": 59999,
+    "discount": 28,
+    "rating": 4.8,
+    "reviewsCount": 312,
+    "stock": 10,
+    "sizes": [
+      "43\"",
+      "55\"",
+      "65\"",
+      "75\""
+    ],
+    "colors": [
+      "Black"
+    ],
+    "badge": "Deal of the Day",
+    "image": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=80",
+    "description": "Stunning 4K Dolby Vision display with Android TV smart interface, built-in Chromecast, and voice control.",
+    "tags": [
+      "electronics",
+      "tv",
+      "4k",
+      "smart tv",
+      "home entertainment"
+    ]
+  },
+  {
+    "id": "prod-6",
+    "name": "Hydrating Botanical Face Serum",
+    "category": "Beauty",
+    "price": 1299,
+    "originalPrice": 1999,
+    "discount": 35,
+    "rating": 4.6,
+    "reviewsCount": 175,
+    "stock": 50,
+    "sizes": [
+      "30ml",
+      "50ml"
+    ],
+    "colors": [
+      "Transparent"
+    ],
+    "badge": "Organic",
+    "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=900&q=80",
+    "description": "Infused with Hyaluronic Acid, Vitamin C, and Botanical Extracts for intensive moisture retention and skin glowing radiance.",
+    "tags": [
+      "beauty",
+      "skincare",
+      "serum",
+      "organic",
+      "face"
+    ]
+  },
+  {
+    "id": "prod-7",
+    "name": "Ergonomic Mesh Office Chair",
+    "category": "Home & Living",
+    "price": 7499,
+    "originalPrice": 11999,
+    "discount": 37,
+    "rating": 4.5,
+    "reviewsCount": 88,
+    "stock": 25,
+    "sizes": [
+      "Standard"
+    ],
+    "colors": [
+      "Black",
+      "Grey"
+    ],
+    "badge": "Bestseller",
+    "image": "https://images.unsplash.com/photo-1580481072645-022f9a6d83d0?auto=format&fit=crop&w=900&q=80",
+    "description": "High-density breathable mesh lumbar support chair with adjustable armrests and smooth caster wheels.",
+    "tags": [
+      "home",
+      "office",
+      "furniture",
+      "chair",
+      "ergonomic"
+    ]
+  },
+  {
+    "id": "prod-8",
+    "name": "Kids Graphic Cotton Hoodie",
+    "category": "Kids",
+    "price": 1199,
+    "originalPrice": 1799,
+    "discount": 33,
+    "rating": 4.7,
+    "reviewsCount": 64,
+    "stock": 40,
+    "sizes": [
+      "4Y",
+      "6Y",
+      "8Y",
+      "10Y"
+    ],
+    "colors": [
+      "Yellow",
+      "Navy",
+      "Red"
+    ],
+    "badge": "New",
+    "image": "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=900&q=80",
+    "description": "Ultra-soft fleece lined cotton hoodie featuring fun vibrant graphics and comfortable kangaroo pocket.",
+    "tags": [
+      "kids",
+      "clothing",
+      "hoodie",
+      "winter",
+      "cotton"
+    ]
+  },
+  {
+    "id": "prod-9",
+    "name": "Pro Cushion Running Shoes",
+    "category": "Footwear",
+    "price": 4599,
+    "originalPrice": 6999,
+    "discount": 34,
+    "rating": 4.8,
+    "reviewsCount": 320,
+    "stock": 30,
+    "sizes": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "colors": [
+      "Neon Green/Black",
+      "Triple Black",
+      "White/Blue"
+    ],
+    "badge": "Performance",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80",
+    "description": "Responsive foam midsole running shoes designed for marathon endurance, high traction rubber grip, and ventilated mesh upper.",
+    "tags": [
+      "footwear",
+      "shoes",
+      "running",
+      "sports",
+      "sneakers"
+    ]
+  },
+  {
+    "id": "prod-10",
+    "name": "Minimalist Leather Watch",
+    "category": "Accessories",
+    "price": 3299,
+    "originalPrice": 4999,
+    "discount": 34,
+    "rating": 4.7,
+    "reviewsCount": 129,
+    "stock": 18,
+    "sizes": [
+      "40mm"
+    ],
+    "colors": [
+      "Tan Leather",
+      "Black Leather"
+    ],
+    "badge": "Luxury",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+    "description": "Precision Japanese quartz movement watch with genuine Italian leather strap and scratch-resistant sapphire crystal.",
+    "tags": [
+      "accessories",
+      "watch",
+      "leather",
+      "luxury",
+      "men"
+    ]
+  }
+]

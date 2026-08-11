@@ -3,7 +3,7 @@
     "id": "prod-1",
     "name": "Classic Cotton Oxford Shirt (Updated)",
     "category": "Men",
-    "price": 999,
+    "price": 1999,
     "originalPrice": 2999,
     "discount": 36,
     "rating": 4.6,
@@ -41,7 +41,7 @@
     "discount": 30,
     "rating": 4.8,
     "reviewsCount": 98,
-    "stock": 20,
+    "stock": 2,
     "sizes": [
       "M",
       "L",

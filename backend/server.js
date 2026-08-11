@@ -334,6 +334,60 @@ app.get('/api/admin/database/daily', async (req, res) => {
   }
 })
 
+app.get('/api/admin/database/dashboard', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const threshold = req.query.threshold || 5
+    const overview = await db.getDashboardOverview(threshold)
+    res.json({ success: true, ...overview })
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
+app.get('/api/admin/database/analytics', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const daysCount = req.query.days || 7
+    const series = await db.getAnalyticsSeries(daysCount)
+    res.json({ success: true, days: daysCount, series })
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
+app.get('/api/admin/database/search', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const q = req.query.q || ''
+    const results = await db.searchDatabase(q)
+    res.json(results)
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
+app.get('/api/admin/database/backups', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    const info = db.getBackupsInfo()
+    res.json(info)
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
+app.post('/api/admin/database/backup/trigger', async (req, res) => {
+  if (!(await checkAdmin(req, res))) return
+  try {
+    db.runDailyBackup()
+    const info = db.getBackupsInfo()
+    res.json({ success: true, message: 'Daily database backup triggered successfully.', ...info })
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message })
+  }
+})
+
 // --- OLS LINEAR REGRESSION FORECASTING SUBSYSTEM ---
 function calculateOlsForecast(metricsHistory = []) {
   const dataPoints = metricsHistory.slice(-60)

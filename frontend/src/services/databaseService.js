@@ -9,5 +9,10 @@ export const databaseService = {
   getPayments: () => request('/admin/database/payments'),
   getInteractions: () => request('/admin/database/interactions'),
   getAll: () => request('/admin/database/all'),
-  getDaily: () => request('/admin/database/daily')
+  getDaily: () => request('/admin/database/daily'),
+  getDashboard: (threshold = 5) => request('/admin/database/dashboard?threshold=' + threshold),
+  getAnalyticsSeries: (days = 7) => request('/admin/database/analytics?days=' + days),
+  searchDatabase: (q) => request('/admin/database/search?q=' + encodeURIComponent(q)),
+  getBackups: () => request('/admin/database/backups'),
+  triggerBackup: () => request('/admin/database/backup/trigger', { method: 'POST' })
 }
